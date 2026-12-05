@@ -14,6 +14,7 @@ const HOST = '127.0.0.1';
 const PUBLIC_DIR = path.resolve(__dirname, 'public');
 const SHARE = process.env.EZY_SHARE || '/usr/share/ezy-os';
 const UPDATER = '/usr/lib/ezy/ezy-update';
+const CHECKER = '/usr/lib/ezy/ezy-check-updates';
 
 const MIME = {
   '.html': 'text/html; charset=UTF-8', '.css': 'text/css; charset=UTF-8',
@@ -143,7 +144,8 @@ const job = { running: false, task: null, code: null, log: '' };
 function startJob(task) {
   if (job.running) return false;
   Object.assign(job, { running: true, task, code: null, log: '' });
-  const child = spawn('pkexec', [UPDATER, task], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const args = task === 'check' ? [CHECKER] : [UPDATER, task];
+  const child = spawn('pkexec', args, { stdio: ['ignore', 'pipe', 'pipe'] });
   const add = d => { job.log += d.toString(); if (job.log.length > 400000) job.log = job.log.slice(-300000); };
   child.stdout.on('data', add);
   child.stderr.on('data', add);
@@ -158,7 +160,7 @@ function startJob(task) {
 
 // Desktop tools eZy Center may open (fixed list, never user input)
 const LAUNCH = {
-  install:  () => isLive() ? ['sudo', ['-E', 'calamares']] : null,
+  install:  () => isLive() ? ['ezy-install', []] : null,
   software: () => ['gnome-software', []],
   backup:   () => ['timeshift-launcher', []],
   firewall: () => ['gufw', []],
@@ -206,7 +208,7 @@ Hidden=${enabled ? 'false' : 'true'}
       }
       if (p === '/api/run' && write) {
         const task = url.searchParams.get('task');
-        if (!['system', 'ezy'].includes(task)) return sendJson(res, 400, { error: 'unknown task' });
+        if (!['system', 'ezy', 'check'].includes(task)) return sendJson(res, 400, { error: 'unknown task' });
         return sendJson(res, startJob(task) ? 200 : 409, job);
       }
       if (p === '/api/launch' && write) {

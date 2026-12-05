@@ -85,7 +85,17 @@ async function loadSecurity() {
 
 // ---------------------------------------------------------------- updates
 async function loadUpdates() {
-  refreshSystemUpdates();
+  const s = await getStatus().catch(() => ({}));
+  if (s.live) {
+    // Live session: nothing can be installed here (see the "live version" card)
+    $('#sys-update-text').textContent = 'Install eZy OS to receive updates.';
+    ['#btn-system-update', '#btn-refresh-updates', '#btn-ezy-update'].forEach(id => { $(id).hidden = true; });
+  } else {
+    refreshSystemUpdates();
+    // Check online automatically when the last check is older than 6 hours
+    const last = s.lastRefresh ? Date.parse(s.lastRefresh) : 0;
+    if (Date.now() - last > 6 * 3600 * 1000) runTask('check', 'Checking for updates');
+  }
   api('/api/ezy-release').then(r => {
     const t = $('#ezy-update-text');
     if (r.error) { t.textContent = `Installed: eZy OS ${r.installed}. ${r.error}.`; return; }
@@ -109,11 +119,11 @@ async function refreshSystemUpdates() {
   const sec = list.filter(p => p.security).length;
   $('#sys-update-text').textContent = list.length
     ? `${list.length} update(s) available${sec ? `, ${sec} of them security fixes` : ''}.`
-    : 'No updates found in the last check. Press "Install all updates" to check online and install.';
+    : 'Your system is up to date.';
   ul.replaceChildren(...list.slice(0, 300).map(p => el('li', {},
     el('strong', { textContent: p.name }),
     el('span', { textContent: p.version ? `${p.from} → ${p.version}` : '', className: p.security ? 'sec' : '' }))));
-  $('#btn-system-update').hidden = false;
+  $('#btn-system-update').hidden = list.length === 0;
 }
 
 function runTask(task, title) {
@@ -123,7 +133,7 @@ function runTask(task, title) {
 }
 $('#btn-system-update').addEventListener('click', () => runTask('system', 'Installing system & app updates'));
 $('#btn-ezy-update').addEventListener('click', () => runTask('ezy', 'Installing eZy OS update'));
-$('#btn-refresh-updates').addEventListener('click', refreshSystemUpdates);
+$('#btn-refresh-updates').addEventListener('click', () => runTask('check', 'Checking for updates'));
 
 async function pollJob() {
   const j = await api('/api/job').catch(() => null);
@@ -134,11 +144,14 @@ async function pollJob() {
   log.textContent = j.log;
   if (atEnd) log.scrollTop = log.scrollHeight;
   const st = $('#job-state');
-  document.querySelectorAll('#btn-system-update, #btn-ezy-update').forEach(b => { b.disabled = j.running; });
+  document.querySelectorAll('#btn-system-update, #btn-ezy-update, #btn-refresh-updates').forEach(b => { b.disabled = j.running; });
   if (j.running) { st.textContent = 'running'; st.className = 'pill run'; setTimeout(pollJob, 1000); return; }
   st.textContent = j.code === 0 ? 'done' : 'failed';
   st.className = 'pill ' + (j.code === 0 ? 'ok' : '');
-  if (j.code === 0) { statusPromise = null; refreshSystemUpdates(); toast('Updates installed'); }
+  if (j.code === 0) {
+    statusPromise = null; refreshSystemUpdates();
+    toast(j.task === 'check' ? 'Update check finished' : 'Updates installed');
+  }
 }
 
 // ---------------------------------------------------------------- what's new

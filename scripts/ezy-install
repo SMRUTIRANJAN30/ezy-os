@@ -1,0 +1,28 @@
+#!/bin/sh
+# eZy OS installer launcher (live session only).
+# Same steps as Debian's calamares-install-debian, plus a guard so a second
+# click cannot start a second installer on the same disk.
+if [ ! -e /run/live/medium ]; then
+    notify-send --app-name="eZy OS" "eZy OS is already installed" \
+        "The installer only runs from the eZy OS USB stick or DVD." 2>/dev/null
+    exit 0
+fi
+if pgrep -x calamares >/dev/null 2>&1; then
+    notify-send --app-name="eZy OS" "The installer is already open" 2>/dev/null
+    exit 0
+fi
+notify-send --app-name="eZy OS" "Starting the eZy OS installer…" "This can take a minute." 2>/dev/null
+
+# live-build leaves a stale /etc/fstab that confuses partitioning
+MOVED=0
+if [ -f /etc/fstab ] && sudo -n mv /etc/fstab /etc/fstab.orig.calamares 2>/dev/null; then MOVED=1; fi
+
+# Run the installer as root in a clean session (not with the user's environment)
+export QT_AUTO_SCREEN_SCALE_FACTOR=1
+xhost +si:localuser:root >/dev/null 2>&1
+pkexec calamares
+RC=$?
+xhost -si:localuser:root >/dev/null 2>&1
+
+if [ "$MOVED" = 1 ]; then sudo -n mv /etc/fstab.orig.calamares /etc/fstab 2>/dev/null; fi
+exit $RC

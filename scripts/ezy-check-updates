@@ -1,0 +1,11 @@
+#!/bin/sh
+# eZy OS: download the latest list of available updates (apt-get update).
+# Runs as root via pkexec (polkit action org.ezy.update.check, no password for
+# the person at the PC). It only refreshes package lists: it installs nothing
+# and takes no arguments.
+set -eu
+[ "$(id -u)" -eq 0 ] || { echo "must run as root" >&2; exit 1; }
+export LC_ALL=C.UTF-8
+echo "==> Checking online for updates"
+apt-get -q update
+echo "==> Done"

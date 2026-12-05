@@ -1,3 +1,6 @@
+/* Elements marked hidden must stay hidden even when a class sets display */
+[hidden] { display: none !important; }
+
 :root {
   --bg: #0b1120; --panel: #111a2e; --card: #16213a; --line: #24324f;
   --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --accent-2: #2563eb;

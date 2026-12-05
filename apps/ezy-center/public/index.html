@@ -41,6 +41,10 @@
     <!-- UPDATES -->
     <section id="page-updates" class="page" hidden>
       <h1>Updates</h1>
+      <div class="card live-only" hidden>
+        <h3>You are using the live version</h3>
+        <p>eZy OS is running from the USB stick / DVD, so updates cannot be installed here. Install eZy OS first; after that, updates install from this page and security fixes install automatically.</p>
+      </div>
       <div class="card" id="ezy-update-card">
         <h3>eZy OS</h3>
         <p id="ezy-update-text">Checking for a new eZy OS release…</p>
@@ -48,7 +52,7 @@
         <button class="btn primary" id="btn-ezy-update" hidden>Install eZy OS update</button>
       </div>
       <div class="card">
-        <div class="row"><h3>System &amp; app updates</h3><button class="btn" id="btn-refresh-updates">Refresh</button></div>
+        <div class="row"><h3>System &amp; app updates</h3><button class="btn" id="btn-refresh-updates">Check for updates</button></div>
         <p id="sys-update-text">Loading…</p>
         <ul id="update-list" class="pkg-list"></ul>
         <button class="btn primary" id="btn-system-update" hidden>Install all updates</button>

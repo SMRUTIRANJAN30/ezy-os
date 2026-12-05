@@ -65,6 +65,8 @@ done
 put 0755 "${ROOT}/apps/ezy-browser/ezy-browser-launcher.sh" /usr/bin/ezy-browser
 put 0755 "${ROOT}/scripts/ezy-center"          /usr/bin/ezy-center
 put 0755 "${ROOT}/scripts/ezy-update"          /usr/lib/ezy/ezy-update
+put 0755 "${ROOT}/scripts/ezy-check-updates"   /usr/lib/ezy/ezy-check-updates
+put 0755 "${ROOT}/scripts/ezy-install"         /usr/bin/ezy-install
 put 0755 "${ROOT}/scripts/ezy-update-notifier" /usr/lib/ezy/ezy-update-notifier
 put 0755 "${ROOT}/scripts/ezy-session-setup"   /usr/lib/ezy/ezy-session-setup
 
@@ -116,7 +118,7 @@ Maintainer: eZy OS Team <ezy-os@users.noreply.github.com>
 Installed-Size: ${INSTALLED_SIZE}
 Section: misc
 Priority: optional
-Depends: nodejs, chromium, curl, ufw, apparmor, unattended-upgrades, plymouth, plymouth-themes, pkexec, libnotify-bin, xdg-user-dirs, libglib2.0-bin
+Depends: nodejs, chromium, curl, ufw, apparmor, unattended-upgrades, plymouth, plymouth-themes, pkexec, libnotify-bin, xdg-user-dirs, libglib2.0-bin, x11-xserver-utils, procps
 Recommends: fonts-noto-color-emoji, fonts-noto-core, papirus-icon-theme, gufw, timeshift, gnome-software
 Homepage: https://github.com/SMRUTIRANJAN30/ezy-os
 Description: eZy OS desktop: branding, eZy Browser, eZy Center and security defaults

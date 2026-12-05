@@ -11,6 +11,15 @@
   read than xz), and GNOME Software no longer starts in the background at login.
 - **Browser error at start-up removed:** uBlock Origin is no longer included
   (Debian 13's version does not work with Chromium 156).
+- **"Check for updates" now really checks online** (it only re-read the old
+  list before), with no password needed. The Updates page also checks by
+  itself when the last check is older than 6 hours.
+- **"Install eZy OS update" no longer shows when you are up to date** (hidden
+  buttons were still visible), and the live session explains that updates
+  work after installing instead of failing.
+- **Installer starts the safe way:** a clean administrator session (pkexec,
+  like Debian), the stale live /etc/fstab moved aside, and only one installer
+  can run at a time (a second click used to start a second installer).
 - **Updates:** eZy OS releases are published at
   github.com/SMRUTIRANJAN30/ezy-os, where eZy Center looks for new versions.
 
