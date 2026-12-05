@@ -67,6 +67,7 @@ put 0755 "${ROOT}/scripts/ezy-center"          /usr/bin/ezy-center
 put 0755 "${ROOT}/scripts/ezy-update"          /usr/lib/ezy/ezy-update
 put 0755 "${ROOT}/scripts/ezy-check-updates"   /usr/lib/ezy/ezy-check-updates
 put 0755 "${ROOT}/scripts/ezy-install"         /usr/bin/ezy-install
+put 0644 "${ROOT}/config/xfce/panel-default.xml" /usr/share/ezy-os/xfce/panel-default.xml
 put 0755 "${ROOT}/scripts/ezy-update-notifier" /usr/lib/ezy/ezy-update-notifier
 put 0755 "${ROOT}/scripts/ezy-session-setup"   /usr/lib/ezy/ezy-session-setup
 
@@ -119,7 +120,7 @@ Installed-Size: ${INSTALLED_SIZE}
 Section: misc
 Priority: optional
 Depends: nodejs, chromium, curl, ufw, apparmor, unattended-upgrades, plymouth, plymouth-themes, pkexec, libnotify-bin, xdg-user-dirs, libglib2.0-bin, x11-xserver-utils, procps
-Recommends: fonts-noto-color-emoji, fonts-noto-core, papirus-icon-theme, gufw, timeshift, gnome-software
+Recommends: arc-theme, fonts-noto-mono, xfce4-whiskermenu-plugin, xfce4-pulseaudio-plugin, fonts-noto-color-emoji, fonts-noto-core, papirus-icon-theme, gufw, timeshift, gnome-software
 Homepage: https://github.com/SMRUTIRANJAN30/ezy-os
 Description: eZy OS desktop: branding, eZy Browser, eZy Center and security defaults
  Installs the eZy OS identity (os-release, logos, wallpaper, boot splash),
@@ -153,6 +154,11 @@ if [ "$1" = "configure" ]; then
     DL=/usr/share/desktop-base/debian-logos/logo-text-version-64.png
     dpkg-divert --package ezy-desktop --add --rename --divert "${DL}.debian" "$DL"
     install -D -m 0644 /usr/share/ezy-os/branding/boot-logo-64.png "$DL"
+
+    # eZy taskbar: the starting panel layout for new users (Debian's is kept aside)
+    PD=/etc/xdg/xfce4/panel/default.xml
+    dpkg-divert --package ezy-desktop --add --rename --divert "${PD}.debian" "$PD"
+    install -D -m 0644 /usr/share/ezy-os/xfce/panel-default.xml "$PD"
 
     # Plymouth theme: reuse the stock spinner animation + password dialog images
     if [ -d /usr/share/plymouth/themes/spinner ]; then
@@ -206,6 +212,9 @@ if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
     DL=/usr/share/desktop-base/debian-logos/logo-text-version-64.png
     rm -f "$DL"
     dpkg-divert --package ezy-desktop --remove --rename --divert "${DL}.debian" "$DL" || true
+    PD=/etc/xdg/xfce4/panel/default.xml
+    rm -f "$PD"
+    dpkg-divert --package ezy-desktop --remove --rename --divert "${PD}.debian" "$PD" || true
     update-alternatives --remove x-www-browser /usr/bin/ezy-browser 2>/dev/null || true
     for alt in desktop-background desktop-login-background; do
         update-alternatives --remove "$alt" /usr/share/ezy-os/branding/wallpaper.png 2>/dev/null || true

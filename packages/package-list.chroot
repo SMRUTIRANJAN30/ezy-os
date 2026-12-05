@@ -42,6 +42,10 @@ xfce4-screenshooter
 xdg-user-dirs
 xdg-utils
 papirus-icon-theme
+arc-theme
+fonts-noto-mono
+xfce4-whiskermenu-plugin
+xfce4-pulseaudio-plugin
 fonts-noto-core
 fonts-noto-color-emoji
 thunar

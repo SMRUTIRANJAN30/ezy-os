@@ -11,7 +11,7 @@ eZy OS follows **Semantic Versioning** (`MAJOR.MINOR.PATCH`):
 * **MINOR (e.g., 1.1.0):** New software additions, desktop environment upgrades, feature releases.
 * **PATCH (e.g., 1.0.1):** Security patches, bug fixes, package updates.
 
-Current Version: `2.0.1` (tracked in `VERSION`; it is also the `ezy-desktop` package version).
+Current Version: `2.1.0` (tracked in `VERSION`; it is also the `ezy-desktop` package version).
 
 ---
 
@@ -104,12 +104,12 @@ and `ezy-desktop_<version>_all.deb`. Expect 30–60 minutes and ~15 GB of disk.
 To test the ISO without flashing a physical USB:
 * **In QEMU (Linux/WSL):**
   ```bash
-  qemu-system-x86_64 -m 4G -enable-kvm -cdrom ezy-os-2.0.1-amd64.iso -boot d
+  qemu-system-x86_64 -m 4G -enable-kvm -cdrom ezy-os-2.1.0-amd64.iso -boot d
   ```
 * **In VirtualBox (Windows):**
   1. Create a new VM: Type `Linux`, Version `Debian (64-bit)`.
   2. Memory: `4096 MB`, Processors: `2 cores`.
-  3. Under **Storage**, attach `ezy-os-2.0.1-amd64.iso` to the Optical Drive.
+  3. Under **Storage**, attach `ezy-os-2.1.0-amd64.iso` to the Optical Drive.
   4. Under **System**, enable **EFI (special OSes only)**.
   5. Start the VM.
 

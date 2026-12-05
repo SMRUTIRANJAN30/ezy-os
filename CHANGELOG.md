@@ -1,5 +1,14 @@
 # eZy OS — What's new
 
+## 2.1.0 "Apex" (2026-12)
+
+### New look
+- **eZy dark theme** (Arc-Dark) with Papirus icons and Noto fonts, also on the login screen.
+- **One taskbar at the bottom**: eZy menu, open windows, tray, volume, battery,
+  notifications, clock and show-desktop.
+- **The Windows key opens the eZy menu**, with eZy Browser, eZy Center, Files,
+  Terminal, Software and Settings as favourites.
+
 ## 2.0.1 "Apex" (2026-12)
 
 ### Fixed

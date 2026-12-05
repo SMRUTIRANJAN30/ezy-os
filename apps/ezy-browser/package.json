@@ -1,6 +1,6 @@
 {
   "name": "ezy-browser",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "eZy Browser - the private start page and browser shell of eZy OS (pages are rendered by the Chromium engine)",
   "main": "server.js",
   "scripts": {

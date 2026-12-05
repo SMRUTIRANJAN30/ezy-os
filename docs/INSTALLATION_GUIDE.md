@@ -81,3 +81,34 @@ Once on the desktop:
 Welcome to your newly installed **eZy OS**! On first login, open **eZy Center → Updates**
 once, and set up **Backups** (Timeshift). Security updates then install automatically.
 
+
+---
+
+## Trying eZy OS in VirtualBox (Windows)
+
+1. **New** virtual machine: name `eZy OS`, type **Linux**, version **Debian (64-bit)**.
+2. **4096 MB** memory, **2** CPUs, tick **Enable EFI**, **25 GB** disk.
+3. **Settings → Display:** Graphics Controller **VMSVGA**, Video Memory **128 MB**.
+4. **Settings → Storage:** attach `ezy-os-<version>-amd64.iso` to the optical drive.
+5. **Start.** eZy OS starts by itself after 5 seconds; the desktop opens without a password.
+6. Resize the VirtualBox window and the eZy OS screen follows it. Copy and paste
+   work between Windows and eZy OS.
+
+### VirtualBox is very slow, freezes or the installer seems to crash
+
+If the VirtualBox status bar shows a **green turtle** icon, Windows' own
+hypervisor (Hyper-V) is running and VirtualBox has to work through it. Virtual
+machines then pause for seconds or even minutes at a time, which looks like a
+freeze or a crash inside eZy OS. Hyper-V is switched on by **Memory Integrity**
+(Windows Security → Device security → Core isolation), **WSL2**, **Virtual
+Machine Platform** and **Windows Sandbox**.
+
+To give VirtualBox full speed (your choice, because WSL2 and Sandbox need Hyper-V):
+
+1. Windows Security → Device security → Core isolation details → **Memory integrity: Off**.
+2. Open **Terminal (Admin)** and run `bcdedit /set hypervisorlaunchtype off`.
+3. Restart Windows. To undo: `bcdedit /set hypervisorlaunchtype auto` and restart.
+
+Alternatively, use **Hyper-V Manager** (Windows Pro) to run eZy OS at full
+speed without changing anything: a Generation 2 VM with Secure Boot template
+"Microsoft UEFI Certificate Authority".
