@@ -1,0 +1,71 @@
+name: Build eZy OS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout eZy OS Repository
+        uses: actions/checkout@v4
+
+      - name: Free Disk Space on Runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+          df -h
+
+      # Ubuntu's live-build is the 2012 version 3.0~a57 and makes a broken,
+      # BIOS-only ISO. Build inside Debian 13 with Debian's own live-build.
+      - name: Compile eZy OS Live ISO (inside Debian 13 container)
+        run: |
+          sudo docker run --rm --privileged \
+            -v "$GITHUB_WORKSPACE":/src -w /src \
+            debian:trixie bash -c "chmod +x build.sh && ./build.sh"
+          sudo chown -R "$(id -u):$(id -g)" "$GITHUB_WORKSPACE"
+          ls -lh ezy-os-*.iso*
+
+      - name: Upload ISO as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ezy-os-iso
+          path: |
+            ezy-os-*.iso
+            ezy-os-*.iso.sha256
+            ezy-desktop_*_all.deb
+            ezy-desktop_*_all.deb.sha256
+          retention-days: 14
+          compression-level: 0
+
+      # GitHub Release assets must be < 2 GiB each: split larger ISOs.
+      # Rejoin with:  cat ezy-os-*.iso.part-* > ezy-os.iso
+      - name: Prepare Release Files
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          mkdir -p release
+          for iso in ezy-os-*.iso; do
+            if [ "$(stat -c %s "$iso")" -ge 2000000000 ]; then
+              split -b 1900M -d "$iso" "release/$iso.part-"
+            else
+              cp "$iso" release/
+            fi
+          done
+          cp ezy-os-*.iso.sha256 ezy-desktop_*_all.deb ezy-desktop_*_all.deb.sha256 release/
+          ls -lh release
+
+      - name: Create GitHub Release (If Tagged)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          name: eZy OS ${{ github.ref_name }}
+          draft: false
+          prerelease: false
+          generate_release_notes: true

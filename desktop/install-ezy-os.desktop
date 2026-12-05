@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Install eZy OS
+GenericName=Live System Installer
+Comment=Install eZy OS permanently to your disk or drive
+TryExec=calamares
+Exec=sudo -E calamares
+Icon=ezy-logo
+Terminal=false
+Categories=System;
+StartupNotify=true

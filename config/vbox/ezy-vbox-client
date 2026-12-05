@@ -1,0 +1,8 @@
+#!/bin/sh
+# eZy OS: in VirtualBox, resize the screen to the window and share the clipboard.
+# Does nothing on real PCs or other hypervisors.
+[ "$(systemd-detect-virt 2>/dev/null)" = "oracle" ] || exit 0
+[ -x /usr/bin/VBoxClient ] || exit 0
+/usr/bin/VBoxClient --vmsvga
+/usr/bin/VBoxClient --clipboard
+exit 0

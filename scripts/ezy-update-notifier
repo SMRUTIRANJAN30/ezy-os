@@ -1,0 +1,26 @@
+#!/bin/bash
+# eZy OS update notifier (desktop autostart). Checks every 6 hours and shows a
+# notification when Debian/app updates or a new eZy OS release are available.
+[ -e /run/live/medium ] && exit 0
+. /etc/ezy/update.conf 2>/dev/null || true
+sleep 180
+while true; do
+    N=$(apt list --upgradable 2>/dev/null | grep -c 'upgradable from' || true)
+    MSG=""
+    [ "${N:-0}" -gt 0 ] && MSG="${N} system/app update(s) are ready to install."
+    if [[ "${EZY_REPO:-}" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
+        TAG=$(curl -fsS --max-time 15 -H 'User-Agent: ezy-update-notifier' \
+              "https://api.github.com/repos/${EZY_REPO}/releases/latest" 2>/dev/null \
+              | grep -m1 '"tag_name"' | cut -d'"' -f4 | sed 's/^v//')
+        CUR=$(dpkg-query -W -f='${Version}' ezy-desktop 2>/dev/null || echo 0)
+        if [ -n "$TAG" ] && dpkg --compare-versions "$TAG" gt "$CUR"; then
+            MSG="eZy OS ${TAG} is available. ${MSG}"
+        fi
+    fi
+    if [ -n "$MSG" ]; then
+        ACTION=$(notify-send --app-name="eZy Update" --icon=system-software-update \
+                 --action=open="Show updates" "Updates available" "$MSG" 2>/dev/null)
+        [ "$ACTION" = "open" ] && ezy-center --updates &
+    fi
+    sleep 21600
+done

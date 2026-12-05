@@ -1,0 +1,19 @@
+{
+  "HttpsOnlyMode": "force_enabled",
+  "BlockThirdPartyCookies": true,
+  "MetricsReportingEnabled": false,
+  "UrlKeyedAnonymizedDataCollectionEnabled": false,
+  "WebRtcIPHandling": "default_public_interface_only",
+  "DnsOverHttpsMode": "automatic",
+  "BackgroundModeEnabled": false,
+  "PromotionalTabsEnabled": false,
+  "BrowserSignin": 0,
+  "SyncDisabled": true,
+  "DefaultSearchProviderEnabled": true,
+  "DefaultSearchProviderName": "DuckDuckGo",
+  "DefaultSearchProviderKeyword": "duckduckgo.com",
+  "DefaultSearchProviderSearchURL": "https://duckduckgo.com/?q={searchTerms}",
+  "DefaultSearchProviderSuggestURL": "https://duckduckgo.com/ac/?q={searchTerms}&type=list",
+  "DefaultNotificationsSetting": 3,
+  "DefaultGeolocationSetting": 3
+}

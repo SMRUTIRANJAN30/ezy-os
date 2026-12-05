@@ -1,0 +1,10 @@
+# Build output (published as GitHub Release files, not stored in git)
+*.iso
+*.iso.sha256
+*.iso.part-*
+ezy-desktop_*_all.deb
+ezy-desktop_*_all.deb.sha256
+build-workdir/
+release/
+node_modules/
+*.log

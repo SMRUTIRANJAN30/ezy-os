@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="640" height="480" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <path d="M0 820 C 480 700, 960 940, 1920 760" stroke="url(#wave)" stroke-width="3" fill="none"/>
+  <path d="M0 870 C 560 760, 1100 980, 1920 820" stroke="url(#wave)" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M0 920 C 640 830, 1200 1010, 1920 880" stroke="url(#wave)" stroke-width="1.5" fill="none" opacity="0.35"/>
+  <svg x="864" y="380" width="192" height="192" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <filter id="shieldGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Cyber Shield -->
+  <path d="M64 14 L106 32 C106 72 86 102 64 116 C42 102 22 72 22 32 Z" 
+        fill="url(#shieldGrad)" 
+        stroke="url(#borderGrad)" 
+        stroke-width="4"
+        filter="url(#shieldGlow)"/>
+
+  <!-- Inner Chevron Accents -->
+  <path d="M64 26 L94 40 C94 70 78 94 64 104 C50 94 34 70 34 40 Z" 
+        fill="none" 
+        stroke="#38bdf8" 
+        stroke-width="1.5" 
+        opacity="0.5"/>
+
+  <!-- Letter Z (eZy) -->
+  <path d="M47 42 H81 V51 L60 77 H81 V86 H47 V77 L68 51 H47 Z" 
+        fill="#f8fafc" 
+        filter="url(#shieldGlow)"/>
+  </svg>
+  <text x="960" y="640" text-anchor="middle" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="44" font-weight="600" fill="#f8fafc" letter-spacing="6">eZy OS</text>
+  <text x="960" y="684" text-anchor="middle" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" fill="#94a3b8" letter-spacing="3">EASY · PRIVATE · SECURE</text>
+</svg>

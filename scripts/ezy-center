@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# eZy Center launcher:  ezy-center [--welcome|--updates|--security|--whatsnew|--tools]
+set -u
+APP_DIR="/usr/share/ezy-os/apps/ezy-center"
+PORT="${EZY_CENTER_PORT:-3040}"
+BASE="http://127.0.0.1:${PORT}/"
+PROFILE_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/ezy-center"
+
+PAGE="welcome"
+case "${1:-}" in
+    --updates) PAGE="updates" ;; --security) PAGE="security" ;;
+    --whatsnew) PAGE="whatsnew" ;; --tools) PAGE="tools" ;;
+esac
+
+up() { curl -fs -o /dev/null --max-time 1 "${BASE}"; }
+if ! up; then
+    mkdir -p "${PROFILE_DIR}"
+    (cd "${APP_DIR}" && exec node server.js >> "${PROFILE_DIR}/server.log" 2>&1) &
+    for _ in $(seq 1 50); do up && break; sleep 0.1; done
+fi
+
+FLAGS=(--user-data-dir="${PROFILE_DIR}/engine" --class=EzyCenter --no-first-run
+       --no-default-browser-check --window-size=1100,720 --app="${BASE}#${PAGE}"
+       --password-store=basic)   # eZy Center stores no passwords: never ask for a keyring
+[ "$(id -u)" -eq 0 ] && FLAGS+=(--no-sandbox)
+exec chromium "${FLAGS[@]}"

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="globe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <!-- eZy Browser: globe with the eZy "Z" mark -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)" stroke="#334155" stroke-width="2"/>
+  <circle cx="64" cy="64" r="38" fill="url(#globe)"/>
+  <g fill="none" stroke="#bae6fd" stroke-width="2.5" opacity="0.55">
+    <ellipse cx="64" cy="64" rx="17" ry="38"/>
+    <line x1="26" y1="64" x2="102" y2="64"/>
+    <path d="M32 46 H96 M32 82 H96"/>
+  </g>
+  <circle cx="64" cy="64" r="38" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+  <path d="M47 44 H81 V52 L61 76 H81 V84 H47 V76 L67 52 H47 Z" fill="#f8fafc"/>
+</svg>

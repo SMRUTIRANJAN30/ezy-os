@@ -1,0 +1,45 @@
+# ==============================================================================
+# eZy OS - Calamares Installer Branding Descriptor
+# ==============================================================================
+---
+componentName: ezy
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 850px, 580px
+windowPlacement: center
+
+strings:
+    productName:         eZy OS
+    shortProductName:    eZy
+    version:             __EZY_VERSION__ (Apex)
+    shortVersion:        __EZY_VERSION__
+    versionedName:       eZy OS __EZY_VERSION__
+    shortVersionedName:  eZy __EZY_VERSION__
+    bootloaderEntryName: ezy
+    productUrl:          https://github.com/SMRUTIRANJAN30/ezy-os
+    supportUrl:          https://github.com/SMRUTIRANJAN30/ezy-os/issues
+    knownIssuesUrl:      https://github.com/SMRUTIRANJAN30/ezy-os/issues
+    releaseNotesUrl:     https://github.com/SMRUTIRANJAN30/ezy-os/releases
+
+images:
+    # PNGs are rendered from logo.svg by build.sh (Calamares aborts if any is missing)
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "welcome.png"
+
+style:
+   # Calamares 3.3 (Debian 13) key names
+   SidebarBackground:        "#0f172a"
+   SidebarText:              "#f8fafc"
+   SidebarBackgroundCurrent: "#2563eb"
+   SidebarTextCurrent:       "#ffffff"
+   # older Calamares key names
+   sidebarBackground:    "#0f172a"
+   sidebarText:          "#f8fafc"
+   sidebarTextSelect:    "#38bdf8"
+   sidebarTextHighlight: "#0ea5e9"
+
+# Image-list slideshow (shown while installing). Every file listed must exist.
+slideshow:
+    - "slide1.png"

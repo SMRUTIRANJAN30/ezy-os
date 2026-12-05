@@ -1,0 +1,42 @@
+#!/bin/bash
+# eZy OS per-login setup (desktop autostart, runs as the user, quick)
+DESK="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
+mkdir -p "$DESK"
+
+# Live session only: put the installer on the desktop
+if [ -e /run/live/medium ] && [ -f /usr/share/applications/install-ezy-os.desktop ]; then
+    install -m 0755 /usr/share/applications/install-ezy-os.desktop "$DESK/"
+fi
+
+# XFCE asks "Untrusted application launcher?" for desktop icons. Mark ours as
+# trusted, but only launchers that are byte-identical to the system copies.
+for f in "$DESK"/*.desktop; do
+    [ -f "$f" ] || continue
+    sys="/usr/share/applications/$(basename "$f")"
+    if [ -f "$sys" ] && cmp -s "$f" "$sys"; then
+        chmod +x "$f"
+        gio set -t string "$f" metadata::xfce-exe-checksum "$(sha256sum "$f" | cut -d' ' -f1)" 2>/dev/null || true
+    fi
+done
+
+# eZy wallpaper on every screen, once per user. XFCE stores the wallpaper per
+# monitor name (Virtual1, eDP-1, HDMI-1, ...); Debian's defaults only cover
+# monitor0/monitor1, so other screens would fall back to the Debian picture.
+# After this first run the user's own wallpaper choice is never touched.
+MARK="$HOME/.config/ezy/wallpaper-done"
+if [ ! -e "$MARK" ] && command -v xfconf-query >/dev/null 2>&1; then
+    WALL=/usr/share/images/desktop-base/default      # -> eZy wallpaper (alternatives)
+    [ -e "$WALL" ] || WALL=/usr/share/ezy-os/branding/wallpaper.png
+    sleep 3                                          # let xfdesktop start
+    monitors="$(xrandr --query 2>/dev/null | awk '/ connected/ {print $1}')"
+    for m in $monitors 0 1; do
+        for ws in 0 1 2 3; do
+            base="/backdrop/screen0/monitor${m}/workspace${ws}"
+            xfconf-query -c xfce4-desktop -p "$base/last-image" -n -t string -s "$WALL" 2>/dev/null \
+              || xfconf-query -c xfce4-desktop -p "$base/last-image" -s "$WALL"
+            xfconf-query -c xfce4-desktop -p "$base/image-style" -n -t int -s 5 2>/dev/null \
+              || xfconf-query -c xfce4-desktop -p "$base/image-style" -s 5
+        done
+    done
+    mkdir -p "$(dirname "$MARK")" && touch "$MARK"
+fi

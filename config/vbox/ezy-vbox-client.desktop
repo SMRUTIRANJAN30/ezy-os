@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=eZy VirtualBox display helper
+Comment=Fits the screen to the VirtualBox window
+Exec=/usr/lib/ezy/ezy-vbox-client
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

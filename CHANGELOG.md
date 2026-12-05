@@ -1,0 +1,61 @@
+# eZy OS — What's new
+
+## 2.0.1 "Apex" (2026-12)
+
+### Fixed
+- **Screen size in VirtualBox:** the screen now resizes to fit the VirtualBox
+  window (VirtualBox guest programs included), and copy/paste works between
+  Windows and eZy OS. On real PCs and other hypervisors nothing changes.
+- **Boot menu starts eZy OS automatically** after 5 seconds instead of waiting.
+- **Faster start-up:** the system image uses zstd compression (much quicker to
+  read than xz), and GNOME Software no longer starts in the background at login.
+- **Browser error at start-up removed:** uBlock Origin is no longer included
+  (Debian 13's version does not work with Chromium 156).
+- **Updates:** eZy OS releases are published at
+  github.com/SMRUTIRANJAN30/ezy-os, where eZy Center looks for new versions.
+
+## 2.0.0 "Apex" (2026-12)
+
+**New name: eZy OS** (formerly Pikun OS).
+
+**New base: Debian 13 "Trixie"** — the current Debian stable release, supported
+with security updates until about 2030 (Pikun OS 1.0 used Debian 12, whose regular
+security support ended in June 2026).
+
+### Easy to use
+- **eZy Center**: one place for updates, security status, help and tools.
+  Opens on first login with a welcome screen.
+- **Update notifications**: eZy tells you when system, app or eZy OS
+  updates are ready, and installs them with one click.
+- **Software app store** (GNOME Software + Flathub) for one-click apps.
+- **Timeshift backups**: undo a bad update or change with a system snapshot.
+- Printers, Bluetooth, media codecs and Wi-Fi firmware included.
+- Dual-boot friendly: Windows appears in the boot menu automatically.
+
+### eZy Browser
+- The built-in browser is now **eZy Browser** (formerly Nova) with a new icon.
+- It opens real websites in a hardened Chromium engine, with protections set
+  for the whole system: HTTPS-only, third-party cookies blocked, no telemetry
+  or sign-in sync, WebRTC IP-leak protection, DuckDuckGo search, and location
+  and notification requests blocked.
+- History and bookmarks are saved on your PC; invented statistics and demo
+  pages were removed, so everything it shows is real.
+
+### Security
+- Automatic daily security updates (unattended-upgrades).
+- Firewall (UFW) really switched on — it was silently off in 1.0.
+- AppArmor app confinement, kernel & network hardening (sysctl).
+- Extra kernel hardening boot options (heap/stack randomisation, no vsyscall).
+- Wi-Fi privacy: random MAC address per network.
+- Optional full-disk encryption (LUKS) in the installer.
+
+### Fixed
+- The ISO now boots on modern **UEFI** PCs (1.0 was BIOS-only).
+- The installer no longer crashes at start, and installs the bootloader offline.
+- eZy Browser now opens real websites and searches.
+- eZy branding everywhere: boot menu, boot splash, login screen, wallpaper.
+- The installer removes itself and the live-session tools from the installed PC,
+  and uses a swap file instead of a large swap partition.
+
+## 1.0.0 "Apex"
+- First release, as Pikun OS (Debian 12 based).

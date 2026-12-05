@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- eZy OS boot menu background (BIOS isolinux 640x480 and UEFI GRUB 800x600).
+       The menus are drawn from ~40% (BIOS) and 52% (UEFI) down, so the logo stays
+       in the top third. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="25%" r="80%">
+      <stop offset="0" stop-color="#1e3a8a"/>
+      <stop offset="0.55" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#070b16"/>
+    </radialGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g transform="translate(355,30) scale(0.70)">
+    <path d="M64 6 L114 24 V62 C114 94 94 116 64 126 C34 116 14 94 14 62 V24 Z" fill="url(#s)"/>
+    <path d="M47 42 H81 V51 L60 77 H81 V86 H47 V77 L68 51 H47 Z" fill="#ffffff"/>
+  </g>
+  <text x="400" y="164" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="bold" fill="#ffffff">eZy OS</text>
+  <text x="400" y="192" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#93c5fd" letter-spacing="3">EASY · PRIVATE · SECURE</text>
+  <path d="M0 560 C200 540 400 575 800 545" stroke="#1d4ed8" stroke-opacity="0.35" stroke-width="2" fill="none"/>
+</svg>

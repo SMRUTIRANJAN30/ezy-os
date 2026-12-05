@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eZy Browser</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%234F6BFF' stroke-width='3'/><circle cx='16' cy='16' r='6' fill='%234F6BFF'/></svg>">
+</head>
+<body class="theme-dark" id="ezy-body">
+
+  <!-- ==========================================================================
+       TITLEBAR — tabs + window controls + private indicator (Height: 38px)
+       ========================================================================== -->
+  <div class="titlebar" id="titlebar">
+    <div id="private-badge-wrap" style="display:none;">
+      <span class="private-indicator">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a.5.5 0 0 1 .5.5v1.03a4.5 4.5 0 0 1 3.5 4.47V9l1.5 2.5v1H2.5v-1L4 9V6a4.5 4.5 0 0 1 3.5-4.47V.5A.5.5 0 0 1 8 0z"/></svg>
+        Stealth Private
+      </span>
+    </div>
+
+    <!-- Tab Strip -->
+    <div id="tab-strip">
+      <!-- Tabs rendered by JS -->
+    </div>
+
+    <!-- New Tab (+) Button -->
+    <button class="btn-new-tab" onclick="EzyApp.createTab()" title="New tab (Ctrl+T)">+</button>
+    <div class="spacer"></div>
+
+  </div>
+
+  <!-- ==========================================================================
+       TOOLBAR — navigation + omnibox + actions (Height: 44px)
+       ========================================================================== -->
+  <div class="toolbar">
+    <!-- Back, Forward, Reload, Home -->
+    <button class="nav-btn" id="btn-back" onclick="EzyApp.goBack()" title="Back (Alt+Left)" disabled>
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="10,3 5,8 10,13"/></svg>
+    </button>
+    <button class="nav-btn" id="btn-fwd" onclick="EzyApp.goForward()" title="Forward (Alt+Right)" disabled>
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,3 11,8 6,13"/></svg>
+    </button>
+    <button class="nav-btn" id="btn-reload" onclick="EzyApp.reload()" title="Reload (Ctrl+R)">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.5-3.8"/><polyline points="14,1 14,5 10,5"/></svg>
+    </button>
+    <button class="nav-btn" onclick="EzyApp.navigate('ezy://newtab')" title="Home">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 7l6-5 6 5v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7z"/><polyline points="6,15 6,9 10,9 10,15"/></svg>
+    </button>
+
+    <!-- Omnibox Pill (Lock | URL input | Shield | Star | AI) -->
+    <div class="omnibox">
+      <!-- Lock / Site Info -->
+      <span class="omnibox-secure" id="btn-lock" onclick="EzyApp.toggleConnPopup()" title="View site security & permissions">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a4 4 0 0 0-4 4v2H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-1V5a4 4 0 0 0-4-4zm-2 4a2 2 0 1 1 4 0v2H6V5z"/></svg>
+      </span>
+
+      <!-- Address & Search input -->
+      <input id="omnibox-input" class="omnibox-input"
+             type="text"
+             placeholder="Search with DuckDuckGo or enter web address"
+             autocomplete="off"
+             spellcheck="false" />
+
+      <!-- Shield count — silent & live -->
+      <div class="shield-badge" id="shield-badge" onclick="EzyApp.toggleShieldsPopup()" title="eZy privacy protections are on">
+        <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L1 4v5c0 4.4 3 7.4 7 8 4-0.6 7-3.6 7-8V4L8 1z"/></svg>
+        <span id="shield-count">ON</span>
+      </div>
+
+      <!-- Bookmark star inside omnibox -->
+      <span class="omnibox-icon-btn" id="btn-star" onclick="EzyApp.toggleBookmark()" title="Bookmark this page (Ctrl+B)">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767l-3.686 1.894.694-3.957a.565.565 0 0 0-.163-.505L1.71 6.745l4.052-.576a.525.525 0 0 0 .393-.288L8 2.223l1.847 3.658a.525.525 0 0 0 .393.288l4.052.575-2.906 2.77a.565.565 0 0 0-.163.506l.694 3.957-3.686-1.895a.565.565 0 0 0-.527 0z"/></svg>
+      </span>
+
+      <!-- AI Assistant Spark inside omnibox -->
+      <span class="omnibox-icon-btn" onclick="EzyApp.togglePanel()" title="Private Assistant (Summarise & Audit)">
+        ✨
+      </span>
+
+      <!-- Autocomplete Dropdown -->
+      <div class="omnibox-dropdown" id="omnibox-dropdown"></div>
+    </div>
+
+    <!-- Right toolbar items: Reader, Split, Downloads, Extensions, Profile, Menu -->
+    <button class="tool-btn" id="btn-reader" onclick="EzyApp.toggleReaderMode()" title="Toggle Reader Mode" style="display:none;">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h5a3 3 0 0 1 3 3v8a3 3 0 0 0-3-3H2V3zm12 0h-5a3 3 0 0 0-3 3v8a3 3 0 0 1 3-3h5V3z"/></svg>
+    </button>
+
+    <button class="tool-btn" id="btn-split" onclick="EzyApp.toggleSplit()" title="Side-by-side Split View">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3zm7 0v10h7V3H7z"/></svg>
+    </button>
+
+    <!-- Downloads (Ctrl+J) -->
+    <button class="tool-btn" id="btn-downloads" onclick="EzyApp.toggleDownloadsPopup()" title="Downloads (Ctrl+J)">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v8m-3-3l3 3 3-3"/><line x1="2" y1="14" x2="14" y2="14"/></svg>
+      <span id="download-badge" class="download-badge" style="display:none;">1</span>
+    </button>
+
+    <!-- Extensions (🧩) -->
+    <button class="tool-btn" onclick="EzyApp.openEnginePage('extensions')" title="Extensions">
+      🧩
+    </button>
+
+    <!-- Profile (👤) -->
+    <button class="tool-btn" onclick="EzyApp.openOnboarding()" title="Profile & Setup">
+      👤
+    </button>
+
+    <!-- Three-dot Menu (⋮) -->
+    <button class="tool-btn" id="btn-menu" onclick="EzyApp.toggleBrowserMenu()" title="Customize and control">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="3" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="13" r="1.5"/></svg>
+    </button>
+  </div>
+
+  <!-- ==========================================================================
+       THREE-DOT MAIN MENU (⋮)
+       ========================================================================== -->
+  <div class="browser-menu" id="browser-menu">
+    <div class="menu-item" onclick="EzyApp.createTab(); EzyApp.toggleBrowserMenu();">
+      <span>➕</span> New Tab <span class="menu-shortcut">Ctrl+T</span>
+    </div>
+    <div class="menu-item" onclick="EzyApp.openEnginePage('new-window'); EzyApp.toggleBrowserMenu();">
+      <span>🗔</span> New Window <span class="menu-shortcut">Ctrl+N</span>
+    </div>
+    <div class="menu-item" onclick="EzyApp.togglePrivateMode(); EzyApp.toggleBrowserMenu();">
+      <span>🕶️</span> New Private Window <span class="menu-shortcut">Ctrl+Shift+N</span>
+    </div>
+    <div class="menu-item" onclick="EzyApp.reopenClosedTab(); EzyApp.toggleBrowserMenu();">
+      <span>🔄</span> Reopen Closed Tab <span class="menu-shortcut">Ctrl+Shift+T</span>
+    </div>
+    <div class="menu-divider"></div>
+
+    <div class="zoom-controls">
+      <span>Zoom</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button class="ezy-btn" style="padding:2px 8px;" onclick="EzyApp.adjustZoom(-10)">−</button>
+        <span id="zoom-level-text" style="font-weight:600;min-width:38px;text-align:center;">100%</span>
+        <button class="ezy-btn" style="padding:2px 8px;" onclick="EzyApp.adjustZoom(10)">+</button>
+      </div>
+    </div>
+    <div class="menu-item" onclick="EzyApp.printPage(); EzyApp.toggleBrowserMenu();">
+      <span>🖨️</span> Print / Save as PDF <span class="menu-shortcut">Ctrl+P</span>
+    </div>
+    <div class="menu-item" onclick="EzyApp.openFind(); EzyApp.toggleBrowserMenu();">
+      <span>🔍</span> Find in Page <span class="menu-shortcut">Ctrl+F</span>
+    </div>
+    <div class="menu-divider"></div>
+
+    <div class="menu-item" onclick="EzyApp.navigate('ezy://history'); EzyApp.toggleBrowserMenu();">
+      <span>🕒</span> History <span class="menu-shortcut">Ctrl+H</span>
+    </div>
+    <div class="menu-item" onclick="EzyApp.navigate('ezy://downloads'); EzyApp.toggleBrowserMenu();">
+      <span>📥</span> Downloads <span class="menu-shortcut">Ctrl+J</span>
+    </div>
+    <div class="menu-item" onclick="EzyApp.navigate('ezy://bookmarks'); EzyApp.toggleBrowserMenu();">
+      <span>⭐</span> Bookmarks <span class="menu-shortcut">Ctrl+B</span>
+    </div>
+    <div class="menu-item" onclick="EzyApp.navigate('ezy://passwords'); EzyApp.toggleBrowserMenu();">
+      <span>🔑</span> Password Vault
+    </div>
+    <div class="menu-divider"></div>
+
+    <div class="menu-item" onclick="EzyApp.navigate('ezy://settings'); EzyApp.toggleBrowserMenu();">
+      <span>⚙️</span> Settings <span class="menu-shortcut">Ctrl+,</span>
+    </div>
+    <div class="menu-item" onclick="EzyApp.openOnboarding(); EzyApp.toggleBrowserMenu();">
+      <span>🚀</span> Welcome & Setup Tour
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SITE INFO & PERMISSIONS POPUP (Lock Click-through)
+       ========================================================================== -->
+  <div class="conn-popup" id="conn-popup">
+    <div class="popup-header">
+      <div class="popup-title">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="var(--green)"><path d="M8 1a4 4 0 0 0-4 4v2H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-1V5a4 4 0 0 0-4-4zm-2 4a2 2 0 1 1 4 0v2H6V5z"/></svg>
+        Connection is Secure
+      </div>
+      <span class="popup-domain" id="conn-domain">en.wikipedia.org</span>
+    </div>
+
+    <div style="font-size:12px;color:var(--text-2);margin-bottom:12px;line-height:1.4;">
+      Your connection is encrypted with ECC 256-bit TLS 1.3. Third parties cannot see what you read or submit.
+    </div>
+
+    <!-- Permissions List -->
+    <div style="font-size:11.5px;font-weight:600;text-transform:uppercase;color:var(--text-3);margin-bottom:6px;">Permissions for this site</div>
+    <div class="perm-row">
+      <span>📷 Camera</span>
+      <select class="perm-select" onchange="EzyApp.updatePermission('camera', this.value)">
+        <option value="block" selected>Block</option>
+        <option value="allow-visit">Allow while visiting</option>
+        <option value="allow-once">Allow once</option>
+      </select>
+    </div>
+    <div class="perm-row">
+      <span>🎤 Microphone</span>
+      <select class="perm-select" onchange="EzyApp.updatePermission('mic', this.value)">
+        <option value="block" selected>Block</option>
+        <option value="allow-visit">Allow while visiting</option>
+        <option value="allow-once">Allow once</option>
+      </select>
+    </div>
+    <div class="perm-row">
+      <span>📍 Location</span>
+      <select class="perm-select" onchange="EzyApp.updatePermission('location', this.value)">
+        <option value="block" selected>Block</option>
+        <option value="allow-visit">Allow while visiting</option>
+        <option value="allow-once">Allow once</option>
+      </select>
+    </div>
+    <div class="perm-row">
+      <span>🔔 Notifications</span>
+      <select class="perm-select" onchange="EzyApp.updatePermission('notifications', this.value)">
+        <option value="block" selected>Block</option>
+        <option value="allow-visit">Allow while visiting</option>
+      </select>
+    </div>
+    <div class="perm-row">
+      <span>📋 Clipboard</span>
+      <select class="perm-select" onchange="EzyApp.updatePermission('clipboard', this.value)">
+        <option value="block" selected>Block</option>
+        <option value="allow-once">Allow once</option>
+      </select>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:10px;border-top:1px solid var(--border);">
+      <span style="font-size:12px;color:var(--text-3);">12 partitioned cookies</span>
+      <button class="ezy-btn" style="padding:4px 10px;font-size:11.5px;" onclick="EzyApp.clearSiteData(document.getElementById('conn-domain').textContent); EzyApp.toggleConnPopup();">Clear site data</button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SHIELDS POPUP (Minimal & Actionable)
+       ========================================================================== -->
+  <div class="shields-popup" id="shields-popup">
+    <div class="popup-header">
+      <div class="popup-title">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="var(--green)"><path d="M8 1L1 4v5c0 4.4 3 7.4 7 8 4-.6 7-3.6 7-8V4L8 1z"/></svg>
+        Protection Status
+      </div>
+      <span class="popup-domain" id="popup-domain">en.wikipedia.org</span>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0 12px;">
+      <div>
+        <div style="font-size:13px;font-weight:600;">Protection is ON</div>
+        <div style="font-size:11.5px;color:var(--text-3);">Zero ad requests & telemetry permitted</div>
+      </div>
+      <label class="ezy-toggle">
+        <input type="checkbox" checked id="shield-master" onchange="EzyApp.onShieldToggle(this.checked)">
+        <span class="toggle-track"></span>
+      </label>
+    </div>
+
+    <div style="background:var(--bg-2);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;">
+      <div style="display:flex;justify-content:space-between;">
+        <span>Trackers blocked:</span>
+        <strong style="color:var(--text-1);">14</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;">
+        <span>Ads removed:</span>
+        <strong style="color:var(--text-1);">8</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;">
+        <span>Fingerprinting:</span>
+        <strong style="color:var(--green);">Hardware Masked</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;">
+        <span>Payment Isolation:</span>
+        <strong style="color:var(--green);">Quarantined</strong>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;text-align:center;">
+      <a href="#" style="font-size:12px;color:var(--accent);" onclick="EzyApp.navigate('ezy://privacy'); EzyApp.toggleShieldsPopup(); return false;">
+        View full privacy dashboard →
+      </a>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       DOWNLOADS POPUP
+       ========================================================================== -->
+  <div class="downloads-popup" id="downloads-popup">
+    <div class="popup-header">
+      <div class="popup-title">
+        <span>📥</span> Downloads
+      </div>
+      <button class="ezy-btn" style="padding:2px 8px;font-size:11px;" onclick="EzyApp.navigate('ezy://downloads'); EzyApp.toggleDownloadsPopup();">View All</button>
+    </div>
+    <div class="downloads-list" id="downloads-list">
+      <!-- Dynamic list -->
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       COMMAND PALETTE (Ctrl+K)
+       ========================================================================== -->
+  <div class="cmd-palette-backdrop" id="cmd-palette" onclick="if(event.target === this) EzyApp.closeCommandPalette()">
+    <div class="cmd-palette-modal">
+      <div class="cmd-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><line x1="11" y1="11" x2="15" y2="15"/></svg>
+        <input class="cmd-input" id="cmd-search-input" placeholder="Type a command or search tabs..." oninput="EzyApp.filterCommands(this.value)" autocomplete="off">
+        <span class="cmd-item-shortcut">ESC to close</span>
+      </div>
+      <div class="cmd-items" id="cmd-items-list">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       BROWSER BODY — Left Rail + Viewport + Right Side Panel (Part 3 Structure)
+       ========================================================================== -->
+  <div class="browser-body">
+
+    <!-- Left Icon Rail (52px Collapsed) -->
+    <div class="sidebar-rail">
+      <button class="rail-btn" onclick="EzyApp.toggleSidebar()" data-tooltip="Workspaces (🗂)">
+        🗂
+      </button>
+      <button class="rail-btn" onclick="EzyApp.navigate('ezy://bookmarks')" data-tooltip="Bookmarks (⭐)">
+        ⭐
+      </button>
+      <button class="rail-btn" onclick="EzyApp.navigate('ezy://history')" data-tooltip="History (🕘)">
+        🕘
+      </button>
+      <button class="rail-btn" onclick="EzyApp.togglePanel()" data-tooltip="Private AI (✨)">
+        ✨
+      </button>
+      <div style="flex:1;"></div>
+      <button class="rail-btn" onclick="EzyApp.navigate('ezy://settings')" data-tooltip="Settings (⚙)">
+        ⚙
+      </button>
+    </div>
+
+    <!-- Expandable Workspaces & Vertical Tabs Drawer (240px) -->
+    <div class="v-sidebar collapsed" id="v-sidebar">
+      <div class="v-sidebar-header">
+        <div style="font-size:11.5px;font-weight:600;color:var(--text-3);text-transform:uppercase;">Workspaces</div>
+        <div class="v-workspaces">
+          <button class="v-ws-btn active" onclick="EzyApp.setWorkspace('personal')">Personal</button>
+          <button class="v-ws-btn" onclick="EzyApp.setWorkspace('work')">Work</button>
+          <button class="v-ws-btn" onclick="EzyApp.setWorkspace('study')">Study</button>
+        </div>
+      </div>
+
+      <div class="v-tabs-list" id="v-tabs-list">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="v-sidebar-footer">
+        <span>Tabs: <strong id="v-sidebar-ram">1</strong></span>
+        <button class="nav-btn" onclick="EzyApp.createTab()" title="New tab" style="width:24px;height:24px;">+</button>
+      </div>
+    </div>
+
+    <!-- Main Viewport Layout -->
+    <div class="viewport-layout" id="viewport-layout">
+      <!-- Find in Page Bar (Ctrl+F) -->
+      <div id="find-bar" class="find-bar" style="display:none;">
+        <input id="find-input" class="find-input" placeholder="Find in page..." oninput="EzyApp.findInPage(this.value)" onkeydown="EzyApp.onFindKey(event)">
+        <span id="find-count" class="find-count">0/0</span>
+        <button class="nav-btn" onclick="EzyApp.findNext()" title="Next match" style="width:22px;height:22px;">↓</button>
+        <button class="nav-btn" onclick="EzyApp.findPrev()" title="Previous match" style="width:22px;height:22px;">↑</button>
+        <button class="nav-btn" onclick="EzyApp.closeFind()" title="Close (Esc)" style="width:22px;height:22px;">✕</button>
+      </div>
+
+      <!-- Primary Page Pane -->
+      <div class="pane" id="pane-primary"></div>
+
+      <!-- Split Page Pane -->
+      <div class="pane split" id="pane-split">
+        <div class="split-bar">
+          <span id="split-title">Split view</span>
+          <button class="nav-btn" onclick="EzyApp.closeSplit()" style="width:22px;height:22px;">✕</button>
+        </div>
+        <div id="pane-split-content" style="flex:1;overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <!-- Private AI Assistant Panel -->
+    <div class="side-panel" id="side-panel">
+      <div class="sp-header">
+        <span>Private On-Device Assistant</span>
+        <button class="nav-btn" onclick="EzyApp.togglePanel()" style="width:24px;height:24px;font-size:12px;">✕</button>
+      </div>
+
+      <div class="sp-tabs">
+        <button class="sp-tab active" onclick="EzyApp.switchTab(event, 'chat')">Chat</button>
+        <button class="sp-tab" onclick="EzyApp.switchTab(event, 'summarise')">Summarise</button>
+        <button class="sp-tab" onclick="EzyApp.switchTab(event, 'security')">Security</button>
+      </div>
+
+      <div class="sp-body" id="sp-body">
+        <div class="sp-bubble ai">
+          Hello! I am your private browser assistant. I can summarize pages, inspect hardware access permissions, and check for trackers completely locally on this device.
+        </div>
+      </div>
+
+      <div class="sp-input-row">
+        <input class="sp-input" id="sp-input" placeholder="Ask something about this page…" onkeydown="if(event.key==='Enter') EzyApp.sendChat()" />
+        <button class="sp-send" onclick="EzyApp.sendChat()">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       ONBOARDING 3-STEP WELCOME MODAL (Part 2 & Part 7)
+       ========================================================================== -->
+  <div class="cmd-palette-backdrop" id="onboarding-modal" onclick="if(event.target === this) EzyApp.closeOnboarding()">
+    <div class="cmd-palette-modal" style="width:520px;padding:28px;">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="font-size:36px;margin-bottom:6px;">🚀</div>
+        <h2 style="font-size:20px;font-weight:700;">Welcome to eZy Browser</h2>
+        <p style="font-size:13px;color:var(--text-3);margin-top:4px;">The private web browser of eZy OS</p>
+      </div>
+
+      <!-- Step 1: Import -->
+      <div class="settings-group" style="margin-top:0;margin-bottom:16px;">
+        <div class="settings-group-label">Step 1 — Fast Onboarding</div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Import bookmarks &amp; passwords</div>
+            <div class="setting-desc">Opens the engine's import tool (HTML bookmarks / CSV passwords)</div>
+          </div>
+          <button class="ezy-btn ezy-btn-primary" onclick="EzyApp.importChromeData()">Import Now</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Theme & Engine -->
+      <div class="settings-group" style="margin-top:0;margin-bottom:16px;">
+        <div class="settings-group-label">Step 2 — Personalize</div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Color Theme</div>
+            <div class="setting-desc">Choose your preferred appearance</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="ezy-btn" onclick="EzyApp.setTheme('dark')">Dark</button>
+            <button class="ezy-btn" onclick="EzyApp.setTheme('light')">Light</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Privacy Level -->
+      <div class="settings-group" style="margin-top:0;margin-bottom:24px;">
+        <div class="settings-group-label">Step 3 — Privacy Shield</div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Privacy protections</div>
+            <div class="setting-desc">HTTPS-only, third-party cookies blocked and no telemetry — always on</div>
+          </div>
+          <span class="ezy-btn ezy-btn-primary" style="cursor:default;font-size:11.5px;">On</span>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="ezy-btn" onclick="EzyApp.closeOnboarding()">Skip</button>
+        <button class="ezy-btn ezy-btn-primary" style="padding:8px 20px;" onclick="EzyApp.closeOnboarding(); EzyApp.toast('Setup complete! Welcome to eZy.', 'success');">Start Browsing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab Context Menu -->
+  <div id="tab-context-menu" class="tab-context-menu">
+    <div class="tab-ctx-item" onclick="EzyApp.togglePinActiveTab()">
+      <span id="ctx-pin-icon">📌</span>
+      <span id="ctx-pin-label">Pin Tab</span>
+    </div>
+    <div class="tab-ctx-item" onclick="EzyApp.duplicateActiveTab()">
+      <span>📋</span> Duplicate Tab
+    </div>
+    <div class="tab-ctx-divider"></div>
+    <div class="tab-ctx-item" onclick="EzyApp.sleepActiveTab()">
+      <span>💤</span> Put Tab to Sleep (Save RAM)
+    </div>
+    <div class="tab-ctx-divider"></div>
+    <div class="tab-ctx-item" onclick="EzyApp.closeOtherTabs()">
+      <span>✕</span> Close Other Tabs
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="ezy-toasts" class="ezy-toast-container"></div>
+
+  <script src="js/sites.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

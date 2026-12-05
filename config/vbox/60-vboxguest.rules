@@ -1,0 +1,3 @@
+# VirtualBox guest device: VBoxClient (screen resize, clipboard) runs as the desktop user
+KERNEL=="vboxguest", MODE="0600"
+KERNEL=="vboxuser", MODE="0666"

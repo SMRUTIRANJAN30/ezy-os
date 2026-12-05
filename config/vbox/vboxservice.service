@@ -1,0 +1,12 @@
+[Unit]
+Description=VirtualBox guest service (time sync, guest info) for eZy OS
+ConditionVirtualization=oracle
+ConditionPathExists=/usr/sbin/VBoxService
+
+[Service]
+ExecStartPre=-/sbin/modprobe vboxguest
+ExecStart=/usr/sbin/VBoxService -f
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

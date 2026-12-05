@@ -1,0 +1,222 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Builds ezy-desktop_<VERSION>_all.deb: every eZy OS file (branding, eZy
+# Browser, eZy Center, security config, updater) as ONE Debian package.
+# Shipping eZy as a package is what makes future eZy changes installable as
+# normal updates on already-installed PCs.
+#   usage: scripts/build-ezy-desktop-deb.sh <output-dir>
+# needs: dpkg-deb, rsvg-convert (librsvg2-bin)
+# ==============================================================================
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OUT="${1:?usage: $0 <output-dir>}"
+VERSION="$(tr -d '[:space:]' < "${ROOT}/VERSION")"
+PKG="ezy-desktop"
+STAGE="$(mktemp -d)"
+trap 'rm -rf "${STAGE}"' EXIT
+D="${STAGE}/root"
+
+put() { # put <mode> <src> <dest-inside-package>
+    install -D -m "$1" "$2" "${D}$3"
+}
+
+# ---- Branding --------------------------------------------------------------
+B=/usr/share/ezy-os/branding
+put 0644 "${ROOT}/branding/logo.svg"      "${B}/logo.svg"
+put 0644 "${ROOT}/branding/wallpaper.svg" "${B}/wallpaper.svg"
+mkdir -p "${D}${B}"
+rsvg-convert -w 256 -h 256   "${ROOT}/branding/logo.svg"      -o "${D}${B}/logo-256.png"
+rsvg-convert -w 1920 -h 1080 "${ROOT}/branding/wallpaper.svg" -o "${D}${B}/wallpaper.png"
+rsvg-convert -w 1024 -h 768  "${ROOT}/branding/bootsplash.svg" -o "${D}${B}/grub.png"
+for size in 48 128; do
+    mkdir -p "${D}/usr/share/icons/hicolor/${size}x${size}/apps"
+    rsvg-convert -w $size -h $size "${ROOT}/branding/logo.svg" -o "${D}/usr/share/icons/hicolor/${size}x${size}/apps/ezy-logo.png"
+done
+put 0644 "${ROOT}/branding/logo.svg" /usr/share/icons/hicolor/scalable/apps/ezy-logo.svg
+put 0644 "${ROOT}/branding/logo.svg" /usr/share/icons/hicolor/scalable/apps/ezy-center.svg
+put 0644 "${ROOT}/apps/ezy-browser/ezy-browser.svg" /usr/share/icons/hicolor/scalable/apps/ezy-browser.svg
+# Boot splash (Plymouth): logo as watermark; spinner images are added by postinst
+put 0644 "${ROOT}/config/plymouth/ezy.plymouth" /usr/share/plymouth/themes/ezy/ezy.plymouth
+rsvg-convert -w 160 -h 160 "${ROOT}/branding/logo.svg" -o "${D}/usr/share/plymouth/themes/ezy/watermark.png"
+# Debian's plymouth initramfs hook replaces the watermark of every two-step theme with
+# desktop-base's logo-text-version-64.png; postinst diverts that file to this eZy logo.
+mkdir -p "${D}/usr/share/ezy-os/branding"
+rsvg-convert -h 64 "${ROOT}/branding/boot-logo.svg" -o "${D}/usr/share/ezy-os/branding/boot-logo-64.png"
+
+# OS identity (installed over the Debian files by postinst, see below)
+put 0644 "${ROOT}/config/os-release" /usr/share/ezy-os/os-release
+put 0644 "${ROOT}/config/issue"      /usr/share/ezy-os/issue
+put 0644 "${ROOT}/config/motd"       /usr/share/ezy-os/motd
+put 0644 "${ROOT}/VERSION"           /usr/share/ezy-os/VERSION
+put 0644 "${ROOT}/CHANGELOG.md"      /usr/share/ezy-os/CHANGELOG.md
+
+# ---- Apps -------------------------------------------------------------------
+for f in index.html server.js package.json; do
+    put 0644 "${ROOT}/apps/ezy-browser/$f" "/usr/share/ezy-os/apps/ezy-browser/$f"
+done
+for f in "${ROOT}"/apps/ezy-browser/css/* "${ROOT}"/apps/ezy-browser/js/*; do
+    put 0644 "$f" "/usr/share/ezy-os/apps/ezy-browser/${f#"${ROOT}/apps/ezy-browser/"}"
+done
+put 0644 "${ROOT}/apps/ezy-center/server.js" /usr/share/ezy-os/apps/ezy-center/server.js
+for f in "${ROOT}"/apps/ezy-center/public/*; do
+    put 0644 "$f" "/usr/share/ezy-os/apps/ezy-center/public/$(basename "$f")"
+done
+put 0755 "${ROOT}/apps/ezy-browser/ezy-browser-launcher.sh" /usr/bin/ezy-browser
+put 0755 "${ROOT}/scripts/ezy-center"          /usr/bin/ezy-center
+put 0755 "${ROOT}/scripts/ezy-update"          /usr/lib/ezy/ezy-update
+put 0755 "${ROOT}/scripts/ezy-update-notifier" /usr/lib/ezy/ezy-update-notifier
+put 0755 "${ROOT}/scripts/ezy-session-setup"   /usr/lib/ezy/ezy-session-setup
+
+# ---- Menu entries, desktop icons, autostart ------------------------------------
+for f in "${ROOT}/apps/ezy-browser/ezy-browser.desktop" "${ROOT}/desktop/ezy-center.desktop" "${ROOT}/desktop/install-ezy-os.desktop"; do
+    put 0644 "$f" "/usr/share/applications/$(basename "$f")"
+done
+put 0755 "${ROOT}/apps/ezy-browser/ezy-browser.desktop" /etc/skel/Desktop/ezy-browser.desktop
+put 0755 "${ROOT}/desktop/ezy-center.desktop"           /etc/skel/Desktop/ezy-center.desktop
+for f in "${ROOT}"/desktop/autostart/*.desktop; do
+    put 0644 "$f" "/etc/xdg/autostart/$(basename "$f")"
+done
+mkdir -p "${D}/usr/share/xfce4/helpers"
+cat > "${D}/usr/share/xfce4/helpers/ezy-browser.desktop" << 'EOF'
+[Desktop Entry]
+Version=1.0
+Icon=ezy-browser
+Type=X-XFCE-Helper
+Name=eZy Browser
+X-XFCE-Category=WebBrowser
+X-XFCE-Commands=/usr/bin/ezy-browser
+X-XFCE-CommandsWithParameter=/usr/bin/ezy-browser "%s"
+EOF
+
+# ---- Security & system configuration ----------------------------------------
+put 0644 "${ROOT}/config/sysctl.d/99-ezy-security.conf"     /etc/sysctl.d/99-ezy-security.conf
+put 0644 "${ROOT}/config/grub.d/ezy.cfg"                    /etc/default/grub.d/ezy.cfg
+put 0644 "${ROOT}/config/NetworkManager/90-ezy-privacy.conf" /etc/NetworkManager/conf.d/90-ezy-privacy.conf
+put 0644 "${ROOT}/config/apt/21ezy-auto-upgrades"            /etc/apt/apt.conf.d/21ezy-auto-upgrades
+put 0644 "${ROOT}/config/systemd/no-live.conf"                 /usr/lib/systemd/system/apt-daily.service.d/ezy-no-live.conf
+put 0644 "${ROOT}/config/systemd/no-live.conf"                 /usr/lib/systemd/system/apt-daily-upgrade.service.d/ezy-no-live.conf
+put 0644 "${ROOT}/config/lightdm/90-ezy.conf"                /usr/share/lightdm/lightdm-gtk-greeter.conf.d/90-ezy.conf
+put 0644 "${ROOT}/config/polkit/org.ezy.update.policy"       /usr/share/polkit-1/actions/org.ezy.update.policy
+put 0644 "${ROOT}/config/ezy/update.conf"                    /etc/ezy/update.conf
+put 0644 "${ROOT}/config/chromium/ezy-privacy.json"         /etc/chromium/policies/managed/ezy-privacy.json
+
+# ---- Debian control files ---------------------------------------------------------
+mkdir -p "${D}/DEBIAN"
+( cd "${D}" && find etc -type f | sed 's|^|/|' | grep -v '^/etc/skel/' ) > "${D}/DEBIAN/conffiles"
+# skel files are conffiles too (dpkg requires every /etc file to be one)
+( cd "${D}" && find etc/skel -type f | sed 's|^|/|' ) >> "${D}/DEBIAN/conffiles"
+INSTALLED_SIZE="$(du -sk --exclude=DEBIAN "${D}" | cut -f1)"
+
+cat > "${D}/DEBIAN/control" << EOF
+Package: ${PKG}
+Version: ${VERSION}
+Architecture: all
+Maintainer: eZy OS Team <ezy-os@users.noreply.github.com>
+Installed-Size: ${INSTALLED_SIZE}
+Section: misc
+Priority: optional
+Depends: nodejs, chromium, curl, ufw, apparmor, unattended-upgrades, plymouth, plymouth-themes, pkexec, libnotify-bin, xdg-user-dirs, libglib2.0-bin
+Recommends: fonts-noto-color-emoji, fonts-noto-core, papirus-icon-theme, gufw, timeshift, gnome-software
+Homepage: https://github.com/SMRUTIRANJAN30/ezy-os
+Description: eZy OS desktop: branding, eZy Browser, eZy Center and security defaults
+ Installs the eZy OS identity (os-release, logos, wallpaper, boot splash),
+ the eZy Browser start page, the eZy Center (updates, security status,
+ welcome), automatic security updates, kernel and network hardening, and the
+ eZy OS updater. Upgrading this package delivers new eZy OS releases.
+EOF
+
+cat > "${D}/DEBIAN/postinst" << 'EOF'
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ]; then
+    # OS identity: divert Debian's os-release so base-files upgrades cannot
+    # silently turn eZy back into "Debian".
+    dpkg-divert --package ezy-desktop --add --rename \
+        --divert /usr/lib/os-release.debian /usr/lib/os-release
+    install -m 0644 /usr/share/ezy-os/os-release /usr/lib/os-release
+    install -m 0644 /usr/share/ezy-os/issue /etc/issue
+    install -m 0644 /usr/share/ezy-os/issue /etc/issue.net
+    # Console welcome text: replace Debian's only if the admin has not changed it
+    if [ ! -s /etc/motd ] || { [ -f /usr/share/base-files/motd ] && cmp -s /etc/motd /usr/share/base-files/motd; }; then
+        install -m 0644 /usr/share/ezy-os/motd /etc/motd
+    fi
+    # Debian ships /etc/os-release as a link to /usr/lib/os-release; live-build
+    # can leave a plain copy of Debian's file there instead. Restore the link.
+    if [ ! -L /etc/os-release ]; then
+        ln -sf ../usr/lib/os-release /etc/os-release
+    fi
+
+    # Boot splash logo (see build script): divert desktop-base's text logo
+    DL=/usr/share/desktop-base/debian-logos/logo-text-version-64.png
+    dpkg-divert --package ezy-desktop --add --rename --divert "${DL}.debian" "$DL"
+    install -D -m 0644 /usr/share/ezy-os/branding/boot-logo-64.png "$DL"
+
+    # Plymouth theme: reuse the stock spinner animation + password dialog images
+    if [ -d /usr/share/plymouth/themes/spinner ]; then
+        for f in /usr/share/plymouth/themes/spinner/*.png; do
+            [ "$(basename "$f")" = watermark.png ] && continue
+            cp -f "$f" /usr/share/plymouth/themes/ezy/
+        done
+    fi
+    if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+        plymouth-set-default-theme ezy || true
+    fi
+
+    # Default browser + wallpaper
+    update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/bin/ezy-browser 210
+    for alt in desktop-background desktop-login-background; do
+        link="/usr/share/images/desktop-base/${alt}"
+        if update-alternatives --query "$alt" >/dev/null 2>&1; then
+            update-alternatives --install "$link" "$alt" /usr/share/ezy-os/branding/wallpaper.png 100
+            update-alternatives --set "$alt" /usr/share/ezy-os/branding/wallpaper.png
+        fi
+    done
+
+    # First installation only: switch the firewall on (users may turn it off later)
+    if [ -z "$2" ] && [ -f /etc/ufw/ufw.conf ]; then
+        sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
+        systemctl enable ufw.service >/dev/null 2>&1 || true
+    fi
+    systemctl enable apparmor.service >/dev/null 2>&1 || true
+
+    gtk-update-icon-cache -q -f -t /usr/share/icons/hicolor 2>/dev/null || true
+    systemctl daemon-reload >/dev/null 2>&1 || true
+
+    # Apply boot changes on installed systems (not while building the ISO)
+    if [ -z "${DPKG_ROOT:-}" ] && [ ! -e /run/live/medium ] && [ -e /boot/grub/grub.cfg ] && command -v update-grub >/dev/null 2>&1; then
+        update-grub >/dev/null 2>&1 || true
+    fi
+    if [ -e /boot/grub/grub.cfg ] && command -v update-initramfs >/dev/null 2>&1; then
+        update-initramfs -u >/dev/null 2>&1 || true
+    fi
+fi
+exit 0
+EOF
+
+cat > "${D}/DEBIAN/postrm" << 'EOF'
+#!/bin/sh
+set -e
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    rm -f /usr/lib/os-release
+    dpkg-divert --package ezy-desktop --remove --rename \
+        --divert /usr/lib/os-release.debian /usr/lib/os-release || true
+    DL=/usr/share/desktop-base/debian-logos/logo-text-version-64.png
+    rm -f "$DL"
+    dpkg-divert --package ezy-desktop --remove --rename --divert "${DL}.debian" "$DL" || true
+    update-alternatives --remove x-www-browser /usr/bin/ezy-browser 2>/dev/null || true
+    for alt in desktop-background desktop-login-background; do
+        update-alternatives --remove "$alt" /usr/share/ezy-os/branding/wallpaper.png 2>/dev/null || true
+    done
+    # remove only the images postinst copied in (the eZy watermark belongs to the package)
+    find /usr/share/plymouth/themes/ezy -name '*.png' ! -name watermark.png -delete 2>/dev/null || true
+fi
+exit 0
+EOF
+chmod 0755 "${D}/DEBIAN/postinst" "${D}/DEBIAN/postrm"
+
+mkdir -p "${OUT}"
+DEB="${OUT}/${PKG}_${VERSION}_all.deb"
+dpkg-deb --root-owner-group -Zxz --build "${D}" "${DEB}"
+( cd "${OUT}" && sha256sum "$(basename "${DEB}")" > "$(basename "${DEB}").sha256" )
+echo "Built ${DEB}"

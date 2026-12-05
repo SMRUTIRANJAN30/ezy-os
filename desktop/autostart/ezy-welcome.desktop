@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=eZy Welcome
+Exec=ezy-center --welcome
+Icon=ezy-center
+X-GNOME-Autostart-Delay=4
+NoDisplay=true

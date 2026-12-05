@@ -1,0 +1,21 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=eZy Center
+GenericName=Updates, Security & Welcome
+Comment=Install updates, check security and get started with eZy OS
+Exec=ezy-center
+Icon=ezy-center
+Terminal=false
+Categories=System;Settings;
+Keywords=update;upgrade;security;welcome;firewall;
+StartupNotify=true
+Actions=Updates;Security;
+
+[Desktop Action Updates]
+Name=Check for Updates
+Exec=ezy-center --updates
+
+[Desktop Action Security]
+Name=Security Status
+Exec=ezy-center --security

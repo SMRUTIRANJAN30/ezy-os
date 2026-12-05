@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eZy Center</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="center.css">
+</head>
+<body>
+  <aside class="side">
+    <div class="brand"><img src="logo.svg" alt=""><div><strong>eZy Center</strong><span id="side-version">eZy OS</span></div></div>
+    <nav>
+      <a href="#welcome" data-page="welcome">🏠 Welcome</a>
+      <a href="#updates" data-page="updates">⬆️ Updates <span class="pill" id="nav-updates" hidden></span></a>
+      <a href="#security" data-page="security">🛡️ Security</a>
+      <a href="#whatsnew" data-page="whatsnew">✨ What's new</a>
+      <a href="#tools" data-page="tools">🧰 Apps &amp; tools</a>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- WELCOME -->
+    <section id="page-welcome" class="page">
+      <h1>Welcome to <span class="accent">eZy OS</span></h1>
+      <p class="lead">A simple, private and secure desktop. Here is everything you need to get started.</p>
+      <div class="card live-only" hidden>
+        <h3>💿 You are running eZy OS from USB/DVD</h3>
+        <p>Nothing is saved in this live session. Install eZy OS to keep your files and settings. You can choose full-disk encryption during installation.</p>
+        <button class="btn primary" data-launch="install">Install eZy OS</button>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>🌐 Browse the web</h3><p>eZy Browser is your private browser with built-in tracker protection.</p><button class="btn" data-launch="browser">Open eZy Browser</button></div>
+        <div class="card"><h3>📦 Get apps</h3><p>Install thousands of apps (Flathub + Debian) with one click in Software.</p><button class="btn" data-launch="software">Open Software</button></div>
+        <div class="card"><h3>⬆️ Stay up to date</h3><p>Security updates install automatically. Check for everything else here.</p><a class="btn" href="#updates">Check updates</a></div>
+        <div class="card"><h3>💾 Back up your system</h3><p>Timeshift takes system snapshots so you can undo a bad change in a minute.</p><button class="btn" data-launch="backup">Set up backups</button></div>
+      </div>
+      <label class="check"><input type="checkbox" id="show-at-login"> Show this window when I log in</label>
+    </section>
+
+    <!-- UPDATES -->
+    <section id="page-updates" class="page" hidden>
+      <h1>Updates</h1>
+      <div class="card" id="ezy-update-card">
+        <h3>eZy OS</h3>
+        <p id="ezy-update-text">Checking for a new eZy OS release…</p>
+        <div id="ezy-notes" class="notes" hidden></div>
+        <button class="btn primary" id="btn-ezy-update" hidden>Install eZy OS update</button>
+      </div>
+      <div class="card">
+        <div class="row"><h3>System &amp; app updates</h3><button class="btn" id="btn-refresh-updates">Refresh</button></div>
+        <p id="sys-update-text">Loading…</p>
+        <ul id="update-list" class="pkg-list"></ul>
+        <button class="btn primary" id="btn-system-update" hidden>Install all updates</button>
+        <p class="hint">Security updates are also installed automatically every day in the background.</p>
+      </div>
+      <div class="card" id="job-card" hidden>
+        <div class="row"><h3 id="job-title">Installing…</h3><span id="job-state" class="pill"></span></div>
+        <pre id="job-log"></pre>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section id="page-security" class="page" hidden>
+      <h1>Security</h1>
+      <p class="lead" id="sec-summary">Checking your protection…</p>
+      <div id="sec-list" class="sec-list"></div>
+      <div class="row gap"><button class="btn" data-launch="firewall">Firewall settings</button><button class="btn" data-launch="backup">Backups</button></div>
+    </section>
+
+    <!-- WHAT'S NEW -->
+    <section id="page-whatsnew" class="page" hidden>
+      <h1>What's new in eZy OS</h1>
+      <div id="changelog" class="notes card"></div>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="page-tools" class="page" hidden>
+      <h1>Apps &amp; tools</h1>
+      <div class="grid">
+        <div class="card"><h3>📦 Software</h3><p>App store: install and remove apps.</p><button class="btn" data-launch="software">Open</button></div>
+        <div class="card"><h3>🔥 Firewall</h3><p>Allow or block network access for services.</p><button class="btn" data-launch="firewall">Open</button></div>
+        <div class="card"><h3>💾 Backups</h3><p>System snapshots with Timeshift.</p><button class="btn" data-launch="backup">Open</button></div>
+        <div class="card"><h3>🖨️ Printers</h3><p>Add and manage printers.</p><button class="btn" data-launch="printers">Open</button></div>
+        <div class="card"><h3>🔵 Bluetooth</h3><p>Pair headphones, mice and phones.</p><button class="btn" data-launch="bluetooth">Open</button></div>
+        <div class="card"><h3>⚙️ Settings</h3><p>Display, keyboard, appearance and more.</p><button class="btn" data-launch="settings">Open</button></div>
+        <div class="card"><h3>⌨️ Terminal</h3><p>Command line for advanced users.</p><button class="btn" data-launch="terminal">Open</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="center.js"></script>
+</body>
+</html>

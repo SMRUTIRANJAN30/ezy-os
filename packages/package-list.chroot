@@ -1,0 +1,131 @@
+# ==============================================================================
+# eZy OS - Curated Package Manifest (Debian 13 "Trixie")
+# eZy's own files come from the ezy-desktop package (built by build.sh).
+# ==============================================================================
+
+# --- KERNEL, FIRMWARE & HARDWARE ---
+linux-image-amd64
+firmware-linux-free
+firmware-misc-nonfree
+firmware-amd-graphics
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-sof-signed
+intel-microcode
+amd64-microcode
+fwupd
+pciutils
+usbutils
+iw
+wpasupplicant
+# Compressed swap in RAM: keeps older / low-RAM PCs responsive
+systemd-zram-generator
+
+# --- VIRTUAL MACHINE GUEST SUPPORT (VMware, KVM/QEMU) ---
+open-vm-tools
+open-vm-tools-desktop
+spice-vdagent
+
+# --- DESKTOP (XFCE) ---
+xorg
+xserver-xorg-input-all
+xserver-xorg-video-all
+lightdm
+lightdm-gtk-greeter
+xfce4
+xfce4-goodies
+xfce4-terminal
+xfce4-power-manager
+xfce4-screenshooter
+xdg-user-dirs
+xdg-utils
+papirus-icon-theme
+fonts-noto-core
+fonts-noto-color-emoji
+thunar
+thunar-archive-plugin
+file-roller
+mousepad
+network-manager
+network-manager-gnome
+pipewire
+pipewire-pulse
+wireplumber
+pavucontrol
+plymouth
+plymouth-themes
+libnotify-bin
+# graphical password prompt for admin tasks (pkexec) in XFCE
+mate-polkit
+
+# --- EVERYDAY COMFORT ---
+gnome-software
+gnome-software-plugin-flatpak
+flatpak
+timeshift
+gufw
+cups
+system-config-printer
+bluez
+blueman
+vlc
+gstreamer1.0-libav
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-ugly
+
+# --- SECURITY ---
+ufw
+apparmor
+apparmor-utils
+apparmor-profiles
+unattended-upgrades
+fail2ban
+libpam-pwquality
+sudo
+polkitd
+pkexec
+ca-certificates
+gnupg
+cryptsetup
+cryptsetup-initramfs
+keyutils
+mokutil
+
+# --- EZY BROWSER / EZY CENTER RUNTIME ---
+nodejs
+chromium
+curl
+wget
+
+# --- LIVE SYSTEM & GRAPHICAL INSTALLER ---
+live-boot
+live-config
+live-config-systemd
+calamares
+calamares-settings-debian
+gparted
+dosfstools
+e2fsprogs
+efibootmgr
+# GRUB for BIOS + UEFI so the installer sets up the bootloader offline
+grub-common
+grub2-common
+grub-pc-bin
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
+os-prober
+
+# --- SYSTEM UTILITIES ---
+htop
+fastfetch
+git
+nano
+vim-tiny
+unzip
+zip
+rsync
+lsof

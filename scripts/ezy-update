@@ -1,0 +1,63 @@
+#!/bin/bash
+# eZy OS updater - runs as root via pkexec (policy: org.ezy.update)
+#   ezy-update system   install all Debian + Flatpak updates
+#   ezy-update ezy    install the latest ezy-desktop release from GitHub
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
+umask 022
+
+if [ "$(id -u)" -ne 0 ]; then echo "ezy-update must run as root" >&2; exit 1; fi
+if [ -e /run/live/medium ]; then echo "This is the live session: install eZy OS first to keep updates." >&2; exit 2; fi
+
+APT_OPTS=(-y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold)
+
+case "${1:-}" in
+system)
+    echo "==> Refreshing package lists"
+    apt-get update
+    echo "==> Installing updates"
+    apt-get "${APT_OPTS[@]}" full-upgrade
+    apt-get -y autoremove --purge
+    if command -v flatpak >/dev/null 2>&1; then
+        echo "==> Updating Flatpak apps"
+        flatpak update -y --noninteractive || echo "(Flatpak update skipped)"
+    fi
+    echo "==> All updates installed"
+    ;;
+ezy)
+    # The repository comes from a root-owned file, never from the caller.
+    . /etc/ezy/update.conf
+    [[ "${EZY_REPO:-}" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo "Invalid EZY_REPO" >&2; exit 1; }
+    API="https://api.github.com/repos/${EZY_REPO}/releases/latest"
+    WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
+    echo "==> Checking ${API}"
+    curl -fsSL --proto '=https' --tlsv1.2 -H 'User-Agent: ezy-update' "$API" -o "$WORK/release.json"
+    # Pick the ezy-desktop .deb and its .sha256 from the release assets
+    node -e '
+        const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+        const a = (r.assets || []).find(x => /^ezy-desktop_[0-9A-Za-z.+~-]+_all\.deb$/.test(x.name));
+        const s = a && (r.assets || []).find(x => x.name === a.name + ".sha256");
+        if (!a || !s) process.exit(3);
+        console.log(a.name); console.log(a.browser_download_url); console.log(s.browser_download_url);
+    ' "$WORK/release.json" > "$WORK/assets" || { echo "This release has no ezy-desktop package." >&2; exit 3; }
+    mapfile -t URLS < "$WORK/assets"
+    NAME="${URLS[0]}"; DEB_URL="${URLS[1]}"; SUM_URL="${URLS[2]}"
+    PREFIX="https://github.com/${EZY_REPO}/releases/download/"
+    [[ "$DEB_URL" == "$PREFIX"* && "$SUM_URL" == "$PREFIX"* ]] || { echo "Unexpected download location" >&2; exit 1; }
+    echo "==> Downloading ${NAME}"
+    curl -fSL --proto '=https' --tlsv1.2 "$DEB_URL" -o "$WORK/$NAME"
+    curl -fsSL --proto '=https' --tlsv1.2 "$SUM_URL" -o "$WORK/$NAME.sha256"
+    echo "==> Verifying checksum"
+    (cd "$WORK" && sha256sum -c "$NAME.sha256")
+    [ "$(dpkg-deb -f "$WORK/$NAME" Package)" = "ezy-desktop" ] || { echo "Not a ezy-desktop package" >&2; exit 1; }
+    NEW="$(dpkg-deb -f "$WORK/$NAME" Version)"
+    OLD="$(dpkg-query -W -f='${Version}' ezy-desktop 2>/dev/null || echo 0)"
+    if dpkg --compare-versions "$NEW" le "$OLD"; then echo "eZy OS ${OLD} is already up to date."; exit 0; fi
+    echo "==> Installing eZy OS ${NEW} (was ${OLD})"
+    apt-get update
+    apt-get "${APT_OPTS[@]}" install "$WORK/$NAME"
+    echo "==> eZy OS updated to ${NEW}"
+    ;;
+*)
+    echo "usage: ezy-update system|ezy" >&2; exit 64 ;;
+esac

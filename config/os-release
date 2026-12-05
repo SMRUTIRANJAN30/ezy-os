@@ -1,0 +1,14 @@
+NAME="eZy OS"
+PRETTY_NAME="eZy OS 2.0.1 (Apex)"
+ID=ezy
+ID_LIKE=debian
+VERSION="2.0.1 (Apex)"
+VERSION_ID="2.0.1"
+VERSION_CODENAME=trixie
+DEBIAN_CODENAME=trixie
+EZY_CODENAME=apex
+HOME_URL="https://github.com/SMRUTIRANJAN30/ezy-os"
+SUPPORT_URL="https://github.com/SMRUTIRANJAN30/ezy-os/issues"
+BUG_REPORT_URL="https://github.com/SMRUTIRANJAN30/ezy-os/issues"
+LOGO=ezy-logo
+ANSI_COLOR="0;36"

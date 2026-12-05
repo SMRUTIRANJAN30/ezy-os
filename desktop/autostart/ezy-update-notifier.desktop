@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=eZy Update Notifier
+Exec=/usr/lib/ezy/ezy-update-notifier
+NoDisplay=true
