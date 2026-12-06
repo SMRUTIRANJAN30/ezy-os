@@ -86,7 +86,6 @@ apparmor
 apparmor-utils
 apparmor-profiles
 unattended-upgrades
-fail2ban
 libpam-pwquality
 sudo
 polkitd

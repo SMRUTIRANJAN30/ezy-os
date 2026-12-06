@@ -10,7 +10,7 @@ Terminal=false
 Categories=System;Settings;
 Keywords=update;upgrade;security;welcome;firewall;
 StartupNotify=true
-Actions=Updates;Security;
+Actions=Updates;Security;Help;
 
 [Desktop Action Updates]
 Name=Check for Updates
@@ -19,3 +19,7 @@ Exec=ezy-center --updates
 [Desktop Action Security]
 Name=Security Status
 Exec=ezy-center --security
+
+[Desktop Action Help]
+Name=Help & Support
+Exec=ezy-center --support

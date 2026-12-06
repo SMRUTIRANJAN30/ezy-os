@@ -72,7 +72,7 @@ put 0755 "${ROOT}/scripts/ezy-update-notifier" /usr/lib/ezy/ezy-update-notifier
 put 0755 "${ROOT}/scripts/ezy-session-setup"   /usr/lib/ezy/ezy-session-setup
 
 # ---- Menu entries, desktop icons, autostart ------------------------------------
-for f in "${ROOT}/apps/ezy-browser/ezy-browser.desktop" "${ROOT}/desktop/ezy-center.desktop" "${ROOT}/desktop/install-ezy-os.desktop"; do
+for f in "${ROOT}/apps/ezy-browser/ezy-browser.desktop" "${ROOT}/desktop/ezy-center.desktop" "${ROOT}/desktop/ezy-help.desktop" "${ROOT}/desktop/install-ezy-os.desktop"; do
     put 0644 "$f" "/usr/share/applications/$(basename "$f")"
 done
 put 0755 "${ROOT}/apps/ezy-browser/ezy-browser.desktop" /etc/skel/Desktop/ezy-browser.desktop
@@ -94,6 +94,8 @@ EOF
 
 # ---- Security & system configuration ----------------------------------------
 put 0644 "${ROOT}/config/sysctl.d/99-ezy-security.conf"     /etc/sysctl.d/99-ezy-security.conf
+put 0644 "${ROOT}/config/sysctl.d/98-ezy-performance.conf"  /etc/sysctl.d/98-ezy-performance.conf
+put 0644 "${ROOT}/config/systemd/journald.conf.d/ezy.conf"  /usr/lib/systemd/journald.conf.d/ezy.conf
 put 0644 "${ROOT}/config/grub.d/ezy.cfg"                    /etc/default/grub.d/ezy.cfg
 put 0644 "${ROOT}/config/NetworkManager/90-ezy-privacy.conf" /etc/NetworkManager/conf.d/90-ezy-privacy.conf
 put 0644 "${ROOT}/config/apt/21ezy-auto-upgrades"            /etc/apt/apt.conf.d/21ezy-auto-upgrades
@@ -102,6 +104,7 @@ put 0644 "${ROOT}/config/systemd/no-live.conf"                 /usr/lib/systemd/
 put 0644 "${ROOT}/config/lightdm/90-ezy.conf"                /usr/share/lightdm/lightdm-gtk-greeter.conf.d/90-ezy.conf
 put 0644 "${ROOT}/config/polkit/org.ezy.update.policy"       /usr/share/polkit-1/actions/org.ezy.update.policy
 put 0644 "${ROOT}/config/ezy/update.conf"                    /etc/ezy/update.conf
+put 0644 "${ROOT}/config/ezy/support.conf"                   /etc/ezy/support.conf
 put 0644 "${ROOT}/config/chromium/ezy-privacy.json"         /etc/chromium/policies/managed/ezy-privacy.json
 
 # ---- Debian control files ---------------------------------------------------------

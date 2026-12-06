@@ -1,5 +1,29 @@
 # eZy OS — What's new
 
+## 2.1.1 "Apex" (2026-12)
+
+### Help, support and credits
+- **Help & support** page in eZy Center (also in the menu as *eZy Help & Support*):
+  first steps, keyboard shortcuts, answers to common problems, a support
+  contact and a "Copy system details" button for support requests.
+- **About** page: eZy OS is created and developed by **Smrutiranjan Sahoo**.
+
+### Fixed
+- **VirtualBox:** the screen now really fits the VirtualBox window and copy/paste
+  works. The VirtualBox guest programs were missing in 2.1.0 (Debian 13 no longer
+  ships them); they now come from Oracle's Guest Additions, checked by checksum.
+- **Boot menu entries are readable** when the menu falls back to text mode.
+- **Faster start:** a 6-second library cache rebuild no longer runs at every
+  start of the live system, and fewer boot messages are shown.
+- **eZy Center opens faster:** the Welcome page no longer waits for the full
+  update list.
+- The eZy menu shows the eZy logo as your picture instead of Debian's.
+
+### Lighter and smoother
+- fail2ban removed (it guards remote logins, which a desktop does not offer).
+- Better use of compressed memory (zram) on PCs with little RAM.
+- System logs are limited to 200 MB.
+
 ## 2.1.0 "Apex" (2026-12)
 
 ### New look

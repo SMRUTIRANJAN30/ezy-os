@@ -11,7 +11,7 @@ eZy OS follows **Semantic Versioning** (`MAJOR.MINOR.PATCH`):
 * **MINOR (e.g., 1.1.0):** New software additions, desktop environment upgrades, feature releases.
 * **PATCH (e.g., 1.0.1):** Security patches, bug fixes, package updates.
 
-Current Version: `2.1.0` (tracked in `VERSION`; it is also the `ezy-desktop` package version).
+Current Version: `2.1.1` (tracked in `VERSION`; it is also the `ezy-desktop` package version).
 
 ---
 

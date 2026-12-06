@@ -1,9 +1,9 @@
 NAME="eZy OS"
-PRETTY_NAME="eZy OS 2.1.0 (Apex)"
+PRETTY_NAME="eZy OS 2.1.1 (Apex)"
 ID=ezy
 ID_LIKE=debian
-VERSION="2.1.0 (Apex)"
-VERSION_ID="2.1.0"
+VERSION="2.1.1 (Apex)"
+VERSION_ID="2.1.1"
 VERSION_CODENAME=trixie
 DEBIAN_CODENAME=trixie
 EZY_CODENAME=apex

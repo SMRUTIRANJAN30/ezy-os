@@ -102,7 +102,7 @@ lb config \
     --cache true \
     --apt-recommends true \
     --chroot-squashfs-compression-type zstd \
-    --bootappend-live "boot=live components quiet splash hostname=ezy username=user slab_nomerge page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off" \
+    --bootappend-live "boot=live components quiet splash loglevel=3 hostname=ezy username=user slab_nomerge page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off" \
     --mirror-bootstrap "http://deb.debian.org/debian/" \
     --mirror-chroot "http://deb.debian.org/debian/" \
     --mirror-chroot-security "http://deb.debian.org/debian-security/" \
@@ -188,6 +188,13 @@ for f in boot/grub/*.cfg isolinux/*.cfg; do
         -e 's/Live Boot Menu with GRUB//g' \
         "$f"
 done
+# Readable boot menu: if GRUB falls back to its text menu (seen in VirtualBox
+# with UEFI), its default colours left the entries invisible on the black box
+if [ -f boot/grub/theme.cfg ]; then
+    sed -i -e 's|^set color_normal=.*|set color_normal=white/black|' \
+           -e 's|^set color_highlight=.*|set color_highlight=black/light-cyan|' boot/grub/theme.cfg
+    printf 'set menu_color_normal=white/black\nset menu_color_highlight=black/light-cyan\n' >> boot/grub/theme.cfg
+fi
 # Start eZy OS automatically after 5 seconds (live-build's menus wait forever)
 if [ -f boot/grub/grub.cfg ]; then
     printf '\nset default=0\nset timeout=5\n' >> boot/grub/grub.cfg
@@ -218,25 +225,36 @@ fi
 # App store: add Flathub (needs network during the build; skipped if offline)
 flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
 
-# VirtualBox guest programs (VBoxClient, VBoxService) from Debian's official
-# Guest Additions ISO. The kernel driver (vboxguest) is already in Debian's
-# kernel, so nothing is compiled. Skipped without error if unavailable.
+# VirtualBox guest programs (VBoxService, VBoxClient, VBoxDRMClient): screen
+# fits the window, shared clipboard, time sync. Debian 13 no longer ships them,
+# so they come from Oracle's Guest Additions ISO, checked against Oracle's
+# SHA256SUMS. The kernel driver (vboxguest) is already in Debian's kernel, so
+# nothing is compiled. Tested on eZy OS 2.1.0 with VirtualBox 7.2.22.
+# Skipped (with a warning) if the download fails: the ISO still works elsewhere.
 VBT="$(mktemp -d)"
-if apt-get install -y --no-install-recommends virtualbox-guest-additions-iso libarchive-tools bzip2; then
-    if bsdtar -xf /usr/share/virtualbox/VBoxGuestAdditions.iso -C "$VBT" VBoxLinuxAdditions.run \
-       && sh "$VBT/VBoxLinuxAdditions.run" --noexec --target "$VBT/run" >/dev/null \
-       && mkdir -p "$VBT/ga" && tar -xjf "$VBT/run/VBoxGuestAdditions-amd64.tar.bz2" -C "$VBT/ga"; then
-        for b in VBoxClient VBoxControl; do
-            f="$(find "$VBT/ga" -type f -name "$b" | head -n 1)"
-            if [ -n "$f" ]; then install -m 0755 "$f" "/usr/bin/$b"; fi
-        done
-        f="$(find "$VBT/ga" -type f -name VBoxService | head -n 1)"
-        if [ -n "$f" ]; then install -m 0755 "$f" /usr/sbin/VBoxService; fi
-        if [ -x /usr/sbin/VBoxService ]; then systemctl enable vboxservice.service || true; fi
-        echo "VirtualBox guest programs: $(ls /usr/bin/VBoxClient /usr/sbin/VBoxService 2>/dev/null | tr '\n' ' ')"
-    fi
-    apt-get purge -y virtualbox-guest-additions-iso || true
+VBOX_BASE=https://download.virtualbox.org/virtualbox
+apt-get install -y --no-install-recommends xorriso bzip2 curl
+VBOX_VER="$(curl -fsSL --retry 3 "$VBOX_BASE/LATEST-STABLE.TXT" | tr -d '[:space:]')" || VBOX_VER=""
+echo "$VBOX_VER" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || VBOX_VER=7.2.22
+GA="VBoxGuestAdditions_${VBOX_VER}.iso"
+if curl -fsSL --retry 3 -o "$VBT/$GA" "$VBOX_BASE/$VBOX_VER/$GA" \
+   && curl -fsSL --retry 3 -o "$VBT/SHA256SUMS" "$VBOX_BASE/$VBOX_VER/SHA256SUMS" \
+   && (cd "$VBT" && grep " \*\?$GA\$" SHA256SUMS | sed 's/ \*/  /' | sha256sum -c -) \
+   && xorriso -osirrox on -indev "$VBT/$GA" -extract /VBoxLinuxAdditions.run "$VBT/ga.run" >/dev/null 2>&1 \
+   && sh "$VBT/ga.run" --noexec --nox11 --target "$VBT/run" >/dev/null \
+   && mkdir -p "$VBT/ga" && tar -xjf "$VBT/run/VBoxGuestAdditions-amd64.tar.bz2" -C "$VBT/ga"; then
+    for b in VBoxClient VBoxControl VBoxDRMClient; do
+        f="$(find "$VBT/ga" -type f -name "$b" | head -n 1)"
+        if [ -n "$f" ]; then install -m 0755 "$f" "/usr/bin/$b"; fi
+    done
+    f="$(find "$VBT/ga" -type f -name VBoxService | head -n 1)"
+    if [ -n "$f" ]; then install -m 0755 "$f" /usr/sbin/VBoxService; fi
+    if [ -x /usr/sbin/VBoxService ]; then systemctl enable vboxservice.service || true; fi
+    echo "VirtualBox guest programs ${VBOX_VER}: $(ls /usr/bin/VBoxClient /usr/bin/VBoxDRMClient /usr/sbin/VBoxService 2>/dev/null | tr '\n' ' ')"
+else
+    echo "WARNING: VirtualBox guest programs not added (download or checksum failed)"
 fi
+apt-get purge -y xorriso || true
 rm -rf "$VBT"
 
 # Faster login: GNOME Software's background service is not needed at start-up
@@ -246,10 +264,19 @@ rm -f /etc/xdg/autostart/org.gnome.Software.desktop /etc/xdg/autostart/gnome-sof
 # OS name: /etc/os-release must be Debian's link to /usr/lib/os-release (eZy's)
 [ -L /etc/os-release ] || ln -sf ../usr/lib/os-release /etc/os-release
 
+# Menu and login picture of every new user: the eZy logo (instead of Debian's)
+if [ -f /usr/share/ezy-os/branding/logo-256.png ]; then
+    install -m 0644 /usr/share/ezy-os/branding/logo-256.png /etc/skel/.face
+fi
+
 # Default browser + boot splash inside the live image's initramfs
 update-alternatives --set x-www-browser /usr/bin/ezy-browser || true
 plymouth-set-default-theme ezy || true
 update-initramfs -u -k all
+
+# Nothing changes in /usr after this point: mark /etc and /var as up to date so
+# ldconfig and friends do not run again at every start of the live system
+touch /etc/.updated /var/.updated
 HOOK
 chmod +x config/hooks/normal/0999-ezy-setup.hook.chroot
 

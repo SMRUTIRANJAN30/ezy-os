@@ -78,13 +78,13 @@ async function installedEzyVersion() {
 async function systemStatus() {
   const osr = parseEnvFile(readText('/etc/os-release'));
   const ufwConf = parseEnvFile(readText('/etc/ufw/ufw.conf'));
-  const [ufwActive, aaActive, kernel, lsblk, aptCfg, upg] = await Promise.all([
-    run('systemctl', ['is-active', 'ufw']),
-    run('systemctl', ['is-active', 'apparmor']),
-    run('uname', ['-r']),
-    run('lsblk', ['-rno', 'TYPE']),
-    run('apt-config', ['dump']),
-    run('apt', ['list', '--upgradable'], 60000)
+  // Fast checks only: the slow update list is /api/pending, loaded separately
+  const [ufwActive, aaActive, kernel, lsblk, aptCfg] = await Promise.all([
+    run('systemctl', ['is-active', 'ufw'], 5000),
+    run('systemctl', ['is-active', 'apparmor'], 5000),
+    run('uname', ['-r'], 5000),
+    run('lsblk', ['-rno', 'TYPE'], 5000),
+    run('apt-config', ['dump'], 10000)
   ]);
   const efi = exists('/sys/firmware/efi');
   let secureBoot = null;
@@ -96,7 +96,6 @@ async function systemStatus() {
   }
   const sysctl = k => readText('/proc/sys/' + k.replace(/\./g, '/')).trim();
   const stamp = ['/var/lib/apt/periodic/update-success-stamp', '/var/cache/apt/pkgcache.bin'].find(exists);
-  const upgradable = upg.out.split('\n').filter(l => l.includes('[upgradable from'));
   return {
     os: osr.PRETTY_NAME || 'Linux', kernel: kernel.out.trim(), ezyVersion: await installedEzyVersion(),
     live: isLive(), firmware: efi ? 'UEFI' : 'BIOS', secureBoot,
@@ -105,7 +104,6 @@ async function systemStatus() {
     encryption: lsblk.out.split('\n').some(t => t.trim() === 'crypt'),
     autoUpdates: /APT::Periodic::Unattended-Upgrade "1"/.test(aptCfg.out),
     lastRefresh: stamp ? fs.statSync(stamp).mtime.toISOString() : null,
-    pendingUpdates: upgradable.length,
     hardening: {
       kptr_restrict: sysctl('kernel.kptr_restrict'), ptrace_scope: sysctl('kernel.yama.ptrace_scope'),
       unprivileged_bpf_disabled: sysctl('kernel.unprivileged_bpf_disabled'), randomize_va_space: sysctl('kernel.randomize_va_space')
@@ -138,6 +136,51 @@ async function ezyRelease() {
     updateAvailable: compareVersions(installed, latest) < 0 && !!deb, hasPackage: !!deb
   };
 }
+
+async function pendingCount() {
+  if (isLive()) return 0;
+  const r = await run('apt', ['list', '--upgradable'], 60000);
+  return r.out.split('\n').filter(l => l.includes('[upgradable from')).length;
+}
+
+// Plain-text summary a user can paste into a support email
+async function sysInfo() {
+  const osr = parseEnvFile(readText('/etc/os-release'));
+  const mem = readText('/proc/meminfo');
+  const kb = k => { const m = mem.match(new RegExp('^' + k + ':\\s+(\\d+)', 'm')); return m ? Number(m[1]) : 0; };
+  const gb = n => (n / 1048576).toFixed(1) + ' GB';
+  const cpu = (readText('/proc/cpuinfo').match(/^model name\s*:\s*(.+)$/m) || [])[1] || 'unknown';
+  const cores = (readText('/proc/cpuinfo').match(/^processor\s*:/gm) || []).length;
+  const [kernel, gpu, disk, virt, up] = await Promise.all([
+    run('uname', ['-r'], 5000), run('sh', ['-c', 'lspci 2>/dev/null | grep -Ei "vga|3d|display" | cut -d: -f3-'], 5000),
+    run('df', ['-h', '--output=size,avail', '/'], 5000), run('systemd-detect-virt', [], 5000), run('uptime', ['-p'], 5000)
+  ]);
+  const d = disk.out.trim().split('\n').pop() || '';
+  return [
+    `System:   ${osr.PRETTY_NAME || 'eZy OS'} (eZy package ${await installedEzyVersion()})`,
+    `Mode:     ${isLive() ? 'live session (USB/DVD)' : 'installed'}, ${exists('/sys/firmware/efi') ? 'UEFI' : 'BIOS'}`,
+    `Machine:  ${virt.out.trim() === 'none' || !virt.out.trim() ? 'real PC' : 'virtual machine (' + virt.out.trim() + ')'}`,
+    `Kernel:   ${kernel.out.trim()}`,
+    `CPU:      ${cpu.trim()} (${cores} threads)`,
+    `Memory:   ${gb(kb('MemTotal'))} total, ${gb(kb('MemAvailable'))} free`,
+    `Graphics: ${gpu.out.trim().replace(/\n\s*/g, '; ') || 'unknown'}`,
+    `Disk /:   ${d.trim().split(/\s+/).join(' size, ') + ' free'}`,
+    `Uptime:   ${up.out.trim()}`
+  ].join('\n');
+}
+
+// Web pages eZy Center may open in eZy Browser (fixed list, never user input)
+// Support address: SUPPORT_EMAIL in /etc/ezy/support.conf (shown on Help and About)
+const supportMail = () => {
+  const m = parseEnvFile(readText('/etc/ezy/support.conf')).SUPPORT_EMAIL || '';
+  return /^[^\s@"'<>]+@[^\s@"'<>]+\.[a-z]{2,}$/i.test(m) ? m : '';
+};
+const LINKS = {
+  gmail: () => supportMail() && 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(supportMail()) + '&su=' + encodeURIComponent('eZy OS help'),
+  issues: () => 'https://github.com/SMRUTIRANJAN30/ezy-os/issues',
+  github: () => 'https://github.com/SMRUTIRANJAN30/ezy-os',
+  website: () => 'https://trysomenew.netlify.app/ezy-os'
+};
 
 // ---------------------------------------------------------------- jobs (one at a time)
 const job = { running: false, task: null, code: null, log: '' };
@@ -186,6 +229,18 @@ const server = http.createServer(async (req, res) => {
 
       if (p === '/api/status' && !write) return sendJson(res, 200, await systemStatus());
       if (p === '/api/updates' && !write) return sendJson(res, 200, await listUpdates());
+      if (p === '/api/pending' && !write) return sendJson(res, 200, { count: await pendingCount() });
+      if (p === '/api/support' && !write) return sendJson(res, 200, { email: supportMail() });
+      if (p === '/api/sysinfo' && !write) return sendJson(res, 200, { text: await sysInfo() });
+      if (p === '/api/open' && write) {
+        const make = LINKS[url.searchParams.get('link')];
+        const link = make && make();
+        if (!link) return sendJson(res, 400, { error: 'unknown link' });
+        const child = spawn('ezy-browser', [link], { detached: true, stdio: 'ignore' });
+        child.on('error', () => {});
+        child.unref();
+        return sendJson(res, 200, { ok: true });
+      }
       if (p === '/api/ezy-release' && !write) return sendJson(res, 200, await ezyRelease());
       if (p === '/api/changelog' && !write) return sendJson(res, 200, { text: readText(path.join(SHARE, 'CHANGELOG.md'), 'No changelog found.') });
       if (p === '/api/job' && !write) return sendJson(res, 200, job);

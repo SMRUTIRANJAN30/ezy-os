@@ -33,16 +33,36 @@ document.addEventListener('click', e => {
     .catch(() => toast('That tool is not available on this system'));
 });
 
+// ---------------------------------------------------------------- web links (opened in eZy Browser)
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-open]');
+  if (!b) return;
+  api(`/api/open?link=${encodeURIComponent(b.dataset.open)}`, { method: 'POST' })
+    .then(() => toast('Opening in eZy Browser…'))
+    .catch(() => toast('Could not open the browser'));
+});
+
+async function copyText(text, done) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = el('textarea', { value: text });
+    document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  toast(done);
+}
+
 // ---------------------------------------------------------------- status (shared)
 let statusPromise;
 const getStatus = () => (statusPromise ||= api('/api/status'));
+let pendingPromise;
+const getPending = () => (pendingPromise ||= api('/api/pending').then(r => r.count).catch(() => 0));
 
 async function loadWelcome() {
   const s = await getStatus().catch(() => null);
   if (s) {
     $('#side-version').textContent = s.os;
     document.querySelectorAll('.live-only').forEach(n => { n.hidden = !s.live; });
-    setUpdateBadge(s.pendingUpdates);
+    if (!s.live) getPending().then(setUpdateBadge);
   }
   api('/api/autostart').then(a => { $('#show-at-login').checked = a.enabled; }).catch(() => {});
 }
@@ -60,6 +80,7 @@ async function loadSecurity() {
   const s = await getStatus().catch(() => null);
   const list = $('#sec-list');
   if (!s) { $('#sec-summary').textContent = 'Could not read the security status.'; return; }
+  s.pendingUpdates = await getPending();
   const items = [
     ['Firewall', s.firewall.enabled && s.firewall.active ? 'ok' : s.live ? 'warn' : 'bad',
       s.firewall.active ? 'On — all unsolicited incoming connections are blocked.' : s.firewall.enabled ? 'Enabled, starts at next boot.' : 'Off. Turn it on in Firewall settings.'],
@@ -160,7 +181,30 @@ async function loadWhatsNew() {
   $('#changelog').textContent = c.text;
 }
 
-const loaders = { welcome: loadWelcome, updates: loadUpdates, security: loadSecurity, whatsnew: loadWhatsNew };
+// ---------------------------------------------------------------- help & about
+async function loadSupport() {
+  const r = await api('/api/support').catch(() => ({ email: '' }));
+  document.querySelectorAll('[data-open="gmail"]').forEach(b => { b.hidden = !r.email; });
+  $('#btn-copy-mail').hidden = !r.email;
+  $('#support-line').hidden = !r.email;
+  if (r.email) $('#support-mail').textContent = r.email;
+}
+
+async function loadHelp() {
+  loadSupport();
+  const r = await api('/api/sysinfo').catch(() => ({ text: 'Could not read the system details.' }));
+  $('#sysinfo').textContent = r.text;
+}
+$('#btn-copy-info').addEventListener('click', () => copyText($('#sysinfo').textContent, 'System details copied'));
+$('#btn-copy-mail').addEventListener('click', () => copyText($('#support-mail').textContent, 'Email address copied'));
+
+async function loadAbout() {
+  loadSupport();
+  const s = await getStatus().catch(() => null);
+  if (s) $('#about-version').textContent = `${s.os} · Easy · Private · Secure`;
+}
+
+const loaders = { welcome: loadWelcome, updates: loadUpdates, security: loadSecurity, whatsnew: loadWhatsNew, help: loadHelp, about: loadAbout };
 loaded.welcome = true;
 loadWelcome();
 show(location.hash.slice(1) || 'welcome');

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=eZy Help & Support
+GenericName=Help
+Comment=Tips, keyboard shortcuts, answers to common problems and support contact
+Exec=ezy-center --support
+Icon=help-browser
+Terminal=false
+Categories=System;Documentation;
+Keywords=help;support;faq;shortcuts;contact;about;

@@ -16,7 +16,10 @@
       <a href="#security" data-page="security">🛡️ Security</a>
       <a href="#whatsnew" data-page="whatsnew">✨ What's new</a>
       <a href="#tools" data-page="tools">🧰 Apps &amp; tools</a>
+      <a href="#help" data-page="help">❓ Help &amp; support</a>
+      <a href="#about" data-page="about">ℹ️ About</a>
     </nav>
+    <p class="side-credit">Made by Smrutiranjan Sahoo</p>
   </aside>
 
   <main>
@@ -30,10 +33,19 @@
         <button class="btn primary" data-launch="install">Install eZy OS</button>
       </div>
       <div class="grid">
-        <div class="card"><h3>🌐 Browse the web</h3><p>eZy Browser is your private browser with built-in tracker protection.</p><button class="btn" data-launch="browser">Open eZy Browser</button></div>
+        <div class="card"><h3>🌐 Browse the web</h3><p>eZy Browser is your private browser: HTTPS-only, third-party cookies blocked, no telemetry.</p><button class="btn" data-launch="browser">Open eZy Browser</button></div>
         <div class="card"><h3>📦 Get apps</h3><p>Install thousands of apps (Flathub + Debian) with one click in Software.</p><button class="btn" data-launch="software">Open Software</button></div>
         <div class="card"><h3>⬆️ Stay up to date</h3><p>Security updates install automatically. Check for everything else here.</p><a class="btn" href="#updates">Check updates</a></div>
         <div class="card"><h3>💾 Back up your system</h3><p>Timeshift takes system snapshots so you can undo a bad change in a minute.</p><button class="btn" data-launch="backup">Set up backups</button></div>
+        <div class="card"><h3>❓ Need help?</h3><p>Quick tips, keyboard shortcuts, answers to common problems, and email support.</p><a class="btn" href="#help">Get help</a></div>
+      </div>
+      <div class="card tips">
+        <h3>👋 First steps</h3>
+        <ul>
+          <li>Press the <kbd>Windows</kbd> key (or click the eZy logo at the bottom left) to open the menu and search for any app.</li>
+          <li>Connect to Wi-Fi with the network icon at the bottom right.</li>
+          <li>To turn off the PC, open the menu and click the power button at the top right.</li>
+        </ul>
       </div>
       <label class="check"><input type="checkbox" id="show-at-login"> Show this window when I log in</label>
     </section>
@@ -90,6 +102,84 @@
         <div class="card"><h3>⚙️ Settings</h3><p>Display, keyboard, appearance and more.</p><button class="btn" data-launch="settings">Open</button></div>
         <div class="card"><h3>⌨️ Terminal</h3><p>Command line for advanced users.</p><button class="btn" data-launch="terminal">Open</button></div>
       </div>
+    </section>
+
+    <!-- HELP -->
+    <section id="page-help" class="page" hidden>
+      <h1>Help &amp; support</h1>
+      <p class="lead">Quick answers first. If something still does not work, email us: we read every message.</p>
+
+      <div class="card">
+        <h3>📧 Contact support</h3>
+        <p><span id="support-line" hidden>Email <strong id="support-mail"></strong>. </span>Please say what you did, what happened, and add the system details below.</p>
+        <div class="row gap tight">
+          <button class="btn primary" data-open="gmail">Write in Gmail</button>
+          <button class="btn" id="btn-copy-mail">Copy email address</button>
+          <button class="btn" data-open="issues">Report on GitHub</button>
+          <button class="btn" data-open="website">eZy OS website</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row"><h3>🧾 System details for support</h3><button class="btn" id="btn-copy-info">Copy</button></div>
+        <pre id="sysinfo">Loading…</pre>
+      </div>
+
+      <div class="card">
+        <h3>⌨️ Keyboard shortcuts</h3>
+        <table class="keys">
+          <tr><td><kbd>Windows</kbd></td><td>Open the eZy menu and search</td></tr>
+          <tr><td><kbd>Alt</kbd> + <kbd>Tab</kbd></td><td>Switch between open windows</td></tr>
+          <tr><td><kbd>Alt</kbd> + <kbd>F4</kbd></td><td>Close the current window</td></tr>
+          <tr><td><kbd>Windows</kbd> + <kbd>E</kbd></td><td>Open your files (file manager)</td></tr>
+          <tr><td><kbd>Windows</kbd> + <kbd>P</kbd></td><td>Screen and projector settings</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd></td><td>Open the Terminal</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Delete</kbd></td><td>Log out, restart or shut down</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>L</kbd></td><td>Lock the screen</td></tr>
+          <tr><td><kbd>Print Screen</kbd></td><td>Take a screenshot</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>Ctrl</kbd> + <kbd>V</kbd></td><td>Copy / paste</td></tr>
+        </table>
+      </div>
+
+      <h2 class="sub">Common questions</h2>
+      <details class="faq"><summary>eZy OS is slow in VirtualBox on Windows</summary>
+        <p>Windows' Hyper-V slows VirtualBox down a lot (VirtualBox shows a green turtle icon at the bottom of its window). On Windows, open <em>Windows Security → Device security → Core isolation</em> and turn off <em>Memory integrity</em>, or turn off <em>Virtual Machine Platform</em> and <em>Windows Hypervisor Platform</em> in <em>Turn Windows features on or off</em>, then restart Windows. Give the VM 4 GB of RAM and 2 CPUs. Starting eZy OS from a USB stick is the fastest way to try it.</p></details>
+      <details class="faq"><summary>How do I connect to Wi-Fi?</summary>
+        <p>Click the network icon at the bottom right of the screen, pick your network and type its password. If no Wi-Fi networks appear, the Wi-Fi card may need a driver that is not included; a network cable or phone USB tethering still works.</p></details>
+      <details class="faq"><summary>An app stopped responding</summary>
+        <p>Wait a few seconds first. If the window stays frozen, close it with <kbd>Alt</kbd> + <kbd>F4</kbd> and choose to close it anyway. Opening the app again starts it fresh.</p></details>
+      <details class="faq"><summary>No sound</summary>
+        <p>Click the speaker icon at the bottom right and check the volume is not muted. In <em>Audio settings</em> (the same menu) choose the right output, for example headphones or HDMI.</p></details>
+      <details class="faq"><summary>The screen is too small or too large</summary>
+        <p>Open the menu, type <em>Display</em> and choose a resolution. In VirtualBox the screen follows the window size: make the VirtualBox window bigger or use full screen (<kbd>Right Ctrl</kbd> + <kbd>F</kbd>).</p></details>
+      <details class="faq"><summary>How do I install apps?</summary>
+        <p>Open <em>Software</em> from the menu or from Apps &amp; tools, search for the app and click <em>Install</em>. Apps installed in the live session are lost after a restart: install eZy OS first to keep them.</p></details>
+      <details class="faq"><summary>Will my files be saved?</summary>
+        <p>In the live session (started from USB or DVD) nothing is saved after a restart. Save your work to a USB stick or online, or install eZy OS to keep everything.</p></details>
+      <details class="faq"><summary>How do I install eZy OS next to Windows?</summary>
+        <p>Back up your important files first. Click <em>Install eZy OS</em> on the desktop and choose <em>Install alongside</em> on the disk step. Windows then appears in the boot menu every time the PC starts.</p></details>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="page-about" class="page" hidden>
+      <div class="about-head">
+        <img src="logo.svg" alt="">
+        <div><h1>eZy OS</h1><p class="lead" id="about-version">Easy · Private · Secure</p></div>
+      </div>
+      <div class="card">
+        <h3>👨‍💻 Created by</h3>
+        <p><strong class="name">Smrutiranjan Sahoo</strong> — founder and main developer of eZy OS.<br>Made with love in Odisha, India.</p>
+        <div class="row gap tight">
+          <button class="btn primary" data-open="gmail">Contact the developer</button>
+          <button class="btn" data-open="website">Website</button>
+          <button class="btn" data-open="github">Source code on GitHub</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🧱 Built with</h3>
+        <p>eZy OS is built on Debian 13 "Trixie" with the Linux kernel, the XFCE desktop and the Chromium engine. eZy's own files are free under the MIT License; Debian, Linux and all other included software keep their own open-source licences. eZy OS is not affiliated with Debian.</p>
+      </div>
+      <p class="hint">© 2026 Smrutiranjan Sahoo. eZy OS is free to use, copy and share.</p>
     </section>
   </main>
 

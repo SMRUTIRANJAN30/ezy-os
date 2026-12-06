@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# eZy Center launcher:  ezy-center [--welcome|--updates|--security|--whatsnew|--tools]
+# eZy Center launcher:  ezy-center [--welcome|--updates|--security|--whatsnew|--tools|--support|--about]
 set -u
 APP_DIR="/usr/share/ezy-os/apps/ezy-center"
 PORT="${EZY_CENTER_PORT:-3040}"
@@ -10,6 +10,7 @@ PAGE="welcome"
 case "${1:-}" in
     --updates) PAGE="updates" ;; --security) PAGE="security" ;;
     --whatsnew) PAGE="whatsnew" ;; --tools) PAGE="tools" ;;
+    --support|--help) PAGE="help" ;; --about) PAGE="about" ;;
 esac
 
 up() { curl -fs -o /dev/null --max-time 1 "${BASE}"; }
