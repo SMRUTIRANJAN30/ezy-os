@@ -41,21 +41,29 @@ if [ ! -e "$MARK" ] && command -v xfconf-query >/dev/null 2>&1; then
     mkdir -p "$(dirname "$MARK")" && touch "$MARK"
 fi
 
-# eZy look (version 2), once per user: dark theme, icons, fonts, window style
-# and the Windows/Super key for the menu. Values are merged into the user's
-# settings, so anything the user changes afterwards is kept.
-THEME_MARK="$HOME/.config/ezy/theme-2-done"
+# eZy look (version 3: graphite + jade), once per user: dark theme, icons, fonts,
+# window style and the Windows/Super key for the menu. Values are merged into the
+# user's settings, so anything the user changes afterwards is kept.
+THEME_MARK="$HOME/.config/ezy/theme-3-done"
 if [ ! -e "$THEME_MARK" ] && command -v xfconf-query >/dev/null 2>&1; then
     setx() {   # channel property type value
         xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4" 2>/dev/null \
           || xfconf-query -c "$1" -p "$2" -s "$4" 2>/dev/null || true
     }
     have_theme() { [ -d "/usr/share/themes/$1" ]; }
-    if have_theme Arc-Dark; then
-        setx xsettings /Net/ThemeName string Arc-Dark
-        setx xfwm4 /general/theme string Arc-Dark
-    fi
-    [ -d /usr/share/icons/Papirus-Dark ] && setx xsettings /Net/IconThemeName string Papirus-Dark
+    for t in eZy-Dark Arc-Dark; do
+        if have_theme "$t"; then
+            setx xsettings /Net/ThemeName string "$t"
+            setx xfwm4 /general/theme string "$t"
+            break
+        fi
+    done
+    for i in eZy-Icons Papirus-Dark; do
+        if [ -f "/usr/share/icons/$i/index.theme" ]; then
+            setx xsettings /Net/IconThemeName string "$i"
+            break
+        fi
+    done
     setx xsettings /Gtk/FontName string "Noto Sans 10"
     setx xsettings /Gtk/MonospaceFontName string "Noto Sans Mono 10"
     setx xsettings /Xft/Antialias int 1

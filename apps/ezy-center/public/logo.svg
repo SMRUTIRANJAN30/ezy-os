@@ -1,37 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <defs>
-    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0284c7"/>
-      <stop offset="50%" stop-color="#2563eb"/>
-      <stop offset="100%" stop-color="#1e1b4b"/>
-    </linearGradient>
-    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#818cf8"/>
-    </linearGradient>
-    <filter id="shieldGlow">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
-  </defs>
-
-  <!-- Cyber Shield -->
-  <path d="M64 14 L106 32 C106 72 86 102 64 116 C42 102 22 72 22 32 Z" 
-        fill="url(#shieldGrad)" 
-        stroke="url(#borderGrad)" 
-        stroke-width="4"
-        filter="url(#shieldGlow)"/>
-
-  <!-- Inner Chevron Accents -->
-  <path d="M64 26 L94 40 C94 70 78 94 64 104 C50 94 34 70 34 40 Z" 
-        fill="none" 
-        stroke="#38bdf8" 
-        stroke-width="1.5" 
-        opacity="0.5"/>
-
-  <!-- Letter Z (eZy) -->
-  <path d="M47 42 H81 V51 L60 77 H81 V86 H47 V77 L68 51 H47 Z" 
-        fill="#f8fafc" 
-        filter="url(#shieldGlow)"/>
+  <!-- eZy OS mark: flat two-tone shield with the letter Z -->
+  <path d="M64 8 L112 25 V60 C112 92 92 113 64 122 C36 113 16 92 16 60 V25 Z" fill="#1f9d6c"/>
+  <path d="M64 8 L112 25 V60 C112 92 92 113 64 122 Z" fill="#17865a"/>
+  <path d="M44 40 H84 V50 L59 80 H84 V90 H44 V80 L69 50 H44 Z" fill="#ffffff"/>
 </svg>
-

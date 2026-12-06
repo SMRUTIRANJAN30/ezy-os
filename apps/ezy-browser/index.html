@@ -49,7 +49,7 @@
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 7l6-5 6 5v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7z"/><polyline points="6,15 6,9 10,9 10,15"/></svg>
     </button>
 
-    <!-- Omnibox Pill (Lock | URL input | Shield | Star | AI) -->
+    <!-- Omnibox Pill (Lock | URL input | Shield | Star) -->
     <div class="omnibox">
       <!-- Lock / Site Info -->
       <span class="omnibox-secure" id="btn-lock" onclick="EzyApp.toggleConnPopup()" title="View site security & permissions">
@@ -72,11 +72,6 @@
       <!-- Bookmark star inside omnibox -->
       <span class="omnibox-icon-btn" id="btn-star" onclick="EzyApp.toggleBookmark()" title="Bookmark this page (Ctrl+B)">
         <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696L8.465.792a.513.513 0 0 0-.927 0L5.354 5.12l-4.898.696c-.441.062-.612.636-.283.95l3.523 3.356-.83 4.73zm4.905-2.767l-3.686 1.894.694-3.957a.565.565 0 0 0-.163-.505L1.71 6.745l4.052-.576a.525.525 0 0 0 .393-.288L8 2.223l1.847 3.658a.525.525 0 0 0 .393.288l4.052.575-2.906 2.77a.565.565 0 0 0-.163.506l.694 3.957-3.686-1.895a.565.565 0 0 0-.527 0z"/></svg>
-      </span>
-
-      <!-- AI Assistant Spark inside omnibox -->
-      <span class="omnibox-icon-btn" onclick="EzyApp.togglePanel()" title="Private Assistant (Summarise & Audit)">
-        ✨
       </span>
 
       <!-- Autocomplete Dropdown -->
@@ -320,21 +315,18 @@
 
     <!-- Left Icon Rail (52px Collapsed) -->
     <div class="sidebar-rail">
-      <button class="rail-btn" onclick="EzyApp.toggleSidebar()" data-tooltip="Workspaces (🗂)">
-        🗂
+      <button class="rail-btn" onclick="EzyApp.toggleSidebar()" data-tooltip="Workspaces">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
       </button>
-      <button class="rail-btn" onclick="EzyApp.navigate('ezy://bookmarks')" data-tooltip="Bookmarks (⭐)">
-        ⭐
+      <button class="rail-btn" onclick="EzyApp.navigate('ezy://bookmarks')" data-tooltip="Bookmarks">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
       </button>
-      <button class="rail-btn" onclick="EzyApp.navigate('ezy://history')" data-tooltip="History (🕘)">
-        🕘
-      </button>
-      <button class="rail-btn" onclick="EzyApp.togglePanel()" data-tooltip="Private AI (✨)">
-        ✨
+      <button class="rail-btn" onclick="EzyApp.navigate('ezy://history')" data-tooltip="History">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
       </button>
       <div style="flex:1;"></div>
-      <button class="rail-btn" onclick="EzyApp.navigate('ezy://settings')" data-tooltip="Settings (⚙)">
-        ⚙
+      <button class="rail-btn" onclick="EzyApp.navigate('ezy://settings')" data-tooltip="Settings">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </button>
     </div>
 
@@ -382,31 +374,6 @@
         <div id="pane-split-content" style="flex:1;overflow-y:auto;"></div>
       </div>
     </div>
-
-    <!-- Private AI Assistant Panel -->
-    <div class="side-panel" id="side-panel">
-      <div class="sp-header">
-        <span>Private On-Device Assistant</span>
-        <button class="nav-btn" onclick="EzyApp.togglePanel()" style="width:24px;height:24px;font-size:12px;">✕</button>
-      </div>
-
-      <div class="sp-tabs">
-        <button class="sp-tab active" onclick="EzyApp.switchTab(event, 'chat')">Chat</button>
-        <button class="sp-tab" onclick="EzyApp.switchTab(event, 'summarise')">Summarise</button>
-        <button class="sp-tab" onclick="EzyApp.switchTab(event, 'security')">Security</button>
-      </div>
-
-      <div class="sp-body" id="sp-body">
-        <div class="sp-bubble ai">
-          Hello! I am your private browser assistant. I can summarize pages, inspect hardware access permissions, and check for trackers completely locally on this device.
-        </div>
-      </div>
-
-      <div class="sp-input-row">
-        <input class="sp-input" id="sp-input" placeholder="Ask something about this page…" onkeydown="if(event.key==='Enter') EzyApp.sendChat()" />
-        <button class="sp-send" onclick="EzyApp.sendChat()">→</button>
-      </div>
-    </div>
   </div>
 
   <!-- ==========================================================================
@@ -415,7 +382,7 @@
   <div class="cmd-palette-backdrop" id="onboarding-modal" onclick="if(event.target === this) EzyApp.closeOnboarding()">
     <div class="cmd-palette-modal" style="width:520px;padding:28px;">
       <div style="text-align:center;margin-bottom:20px;">
-        <div style="font-size:36px;margin-bottom:6px;">🚀</div>
+        <img src="ezy-browser.svg" width="52" height="52" alt="" style="display:block;margin:0 auto 8px;">
         <h2 style="font-size:20px;font-weight:700;">Welcome to eZy Browser</h2>
         <p style="font-size:13px;color:var(--text-3);margin-top:4px;">The private web browser of eZy OS</p>
       </div>

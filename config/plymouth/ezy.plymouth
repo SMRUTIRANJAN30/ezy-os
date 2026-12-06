@@ -17,5 +17,5 @@ WatermarkHorizontalAlignment=.5
 WatermarkVerticalAlignment=.45
 Transition=none
 TransitionDuration=0.0
-BackgroundStartColor=0x0f172a
-BackgroundEndColor=0x0f172a
+BackgroundStartColor=0x121311
+BackgroundEndColor=0x121311

@@ -1,6 +1,23 @@
 # eZy OS — What's new
 
-## 2.1.1 "Apex" (2026-12)
+## 2.2.0 "Apex" (2026-12)
+
+### A new look
+- **New eZy colours:** calm graphite surfaces with one jade accent and warm amber
+  for things that need attention, everywhere: desktop, windows, menus, login
+  screen, boot menu, installer, eZy Center and eZy Browser.
+- **eZy-Dark desktop theme** and **teal folder icons** replace the blue ones.
+- **New wallpaper:** graphite hills at dawn.
+- **New eZy logo:** a clean, flat shield.
+- **eZy Center redesigned:** clear line icons instead of emoji, a welcome header,
+  smooth page and card animations, live status lights on the Security page.
+  Animations switch off when the system asks for reduced motion.
+- **New boot animation:** an eZy spinner while starting, and a ring that
+  completes when eZy OS is ready.
+
+### Removed
+- The "Private AI" assistant panel in eZy Browser. It could not summarise
+  pages and only ran a web search, so it is gone.
 
 ### Help, support and credits
 - **Help & support** page in eZy Center (also in the menu as *eZy Help & Support*):

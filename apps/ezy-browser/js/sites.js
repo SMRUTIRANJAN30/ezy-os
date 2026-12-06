@@ -133,11 +133,11 @@ window.EZY_SITES = {
               <div class="setting-desc">Choose from curated high-contrast modern accents</div>
             </div>
             <div class="accent-picker">
-              <div class="accent-dot" style="background:#4F6BFF;" onclick="EzyApp.setAccent('blue')" title="Blue-violet (Default)"></div>
+              <div class="accent-dot" style="background:#2fbf85;" onclick="EzyApp.setAccent('jade')" title="eZy jade (Default)"></div>
               <div class="accent-dot" style="background:#8B5CF6;" onclick="EzyApp.setAccent('violet')" title="Violet"></div>
               <div class="accent-dot" style="background:#EC4899;" onclick="EzyApp.setAccent('pink')" title="Pink"></div>
               <div class="accent-dot" style="background:#F97316;" onclick="EzyApp.setAccent('orange')" title="Orange"></div>
-              <div class="accent-dot" style="background:#10B981;" onclick="EzyApp.setAccent('green')" title="Green"></div>
+              <div class="accent-dot" style="background:#3B82F6;" onclick="EzyApp.setAccent('blue')" title="Blue"></div>
               <div class="accent-dot" style="background:#14B8A6;" onclick="EzyApp.setAccent('teal')" title="Teal"></div>
             </div>
           </div>

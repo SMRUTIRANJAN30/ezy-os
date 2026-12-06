@@ -36,7 +36,23 @@ done
 put 0644 "${ROOT}/branding/logo.svg" /usr/share/icons/hicolor/scalable/apps/ezy-logo.svg
 put 0644 "${ROOT}/branding/logo.svg" /usr/share/icons/hicolor/scalable/apps/ezy-center.svg
 put 0644 "${ROOT}/apps/ezy-browser/ezy-browser.svg" /usr/share/icons/hicolor/scalable/apps/ezy-browser.svg
-# Boot splash (Plymouth): logo as watermark; spinner images are added by postinst
+# Boot splash (Plymouth): logo as watermark, eZy spinner (throbber) while booting
+# and a closing animation where the ring completes. Password-dialog images are
+# added by postinst from Debian's spinner theme.
+PT="${D}/usr/share/plymouth/themes/ezy"
+mkdir -p "${PT}"
+ring() { # ring <out.png> <arc-length> <angle>
+    cat > "${STAGE}/ring.svg" << SVG
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="18" fill="none" stroke="#2d2c28" stroke-width="4"/>
+  <circle cx="24" cy="24" r="18" fill="none" stroke="#2fbf85" stroke-width="4" stroke-linecap="round"
+          stroke-dasharray="$2 200" transform="rotate($3 24 24)"/>
+</svg>
+SVG
+    rsvg-convert "${STAGE}/ring.svg" -o "$1"
+}
+for i in $(seq 1 36); do ring "${PT}/$(printf 'throbber-%04d.png' "$i")" 28.3 $(( i * 10 - 100 )); done
+for i in $(seq 1 18); do ring "${PT}/$(printf 'animation-%04d.png' "$i")" "$(awk -v i="$i" 'BEGIN { printf "%.1f", 28.3 + (113.1 - 28.3) * i / 18 }')" -90; done
 put 0644 "${ROOT}/config/plymouth/ezy.plymouth" /usr/share/plymouth/themes/ezy/ezy.plymouth
 rsvg-convert -w 160 -h 160 "${ROOT}/branding/logo.svg" -o "${D}/usr/share/plymouth/themes/ezy/watermark.png"
 # Debian's plymouth initramfs hook replaces the watermark of every two-step theme with
@@ -52,7 +68,7 @@ put 0644 "${ROOT}/VERSION"           /usr/share/ezy-os/VERSION
 put 0644 "${ROOT}/CHANGELOG.md"      /usr/share/ezy-os/CHANGELOG.md
 
 # ---- Apps -------------------------------------------------------------------
-for f in index.html server.js package.json; do
+for f in index.html server.js package.json ezy-browser.svg; do
     put 0644 "${ROOT}/apps/ezy-browser/$f" "/usr/share/ezy-os/apps/ezy-browser/$f"
 done
 for f in "${ROOT}"/apps/ezy-browser/css/* "${ROOT}"/apps/ezy-browser/js/*; do
@@ -70,6 +86,24 @@ put 0755 "${ROOT}/scripts/ezy-install"         /usr/bin/ezy-install
 put 0644 "${ROOT}/config/xfce/panel-default.xml" /usr/share/ezy-os/xfce/panel-default.xml
 put 0755 "${ROOT}/scripts/ezy-update-notifier" /usr/lib/ezy/ezy-update-notifier
 put 0755 "${ROOT}/scripts/ezy-session-setup"   /usr/lib/ezy/ezy-session-setup
+put 0755 "${ROOT}/scripts/ezy-icons-setup"     /usr/lib/ezy/ezy-icons-setup
+
+# ---- Desktop theme: eZy-Dark (Arc-Dark recoloured to graphite + jade) ----------
+# Made here from the Arc-Dark theme of the build system (package arc-theme,
+# GPL-3.0); needs gresource (libglib2.0-bin) and python3.
+ARC=/usr/share/themes/Arc-Dark
+if [ -d "${ARC}" ] && command -v gresource >/dev/null && command -v python3 >/dev/null; then
+    bash "${ROOT}/scripts/flatten-arc-theme.sh" "${ARC}" "${STAGE}/arc-flat"
+    mkdir -p "${D}/usr/share/themes"
+    python3 "${ROOT}/scripts/make-ezy-theme.py" "${STAGE}/arc-flat" "${D}/usr/share/themes/eZy-Dark"
+    cat > "${D}/usr/share/themes/eZy-Dark/README" << 'TXT'
+eZy-Dark is the Arc theme (https://github.com/jnsh/arc-theme, GPL-3.0-or-later)
+with its colours changed for eZy OS by scripts/make-ezy-theme.py.
+TXT
+    find "${D}/usr/share/themes/eZy-Dark" -type d -exec chmod 0755 {} + -o -type f -exec chmod 0644 {} +
+else
+    echo "WARNING: Arc-Dark, gresource or python3 missing: eZy-Dark theme not built (Arc-Dark is used instead)" >&2
+fi
 
 # ---- Menu entries, desktop icons, autostart ------------------------------------
 for f in "${ROOT}/apps/ezy-browser/ezy-browser.desktop" "${ROOT}/desktop/ezy-center.desktop" "${ROOT}/desktop/ezy-help.desktop" "${ROOT}/desktop/install-ezy-os.desktop"; do
@@ -163,13 +197,16 @@ if [ "$1" = "configure" ]; then
     dpkg-divert --package ezy-desktop --add --rename --divert "${PD}.debian" "$PD"
     install -D -m 0644 /usr/share/ezy-os/xfce/panel-default.xml "$PD"
 
-    # Plymouth theme: reuse the stock spinner animation + password dialog images
+    # Plymouth theme: eZy's own spinner + Debian's password-dialog images
     if [ -d /usr/share/plymouth/themes/spinner ]; then
         for f in /usr/share/plymouth/themes/spinner/*.png; do
-            [ "$(basename "$f")" = watermark.png ] && continue
+            case "$(basename "$f")" in watermark.png|throbber-*|animation-*) continue ;; esac
             cp -f "$f" /usr/share/plymouth/themes/ezy/
         done
     fi
+
+    # eZy-Icons: Papirus-Dark with teal folders (symlinks into Papirus)
+    /usr/lib/ezy/ezy-icons-setup || true
     if command -v plymouth-set-default-theme >/dev/null 2>&1; then
         plymouth-set-default-theme ezy || true
     fi
@@ -222,8 +259,9 @@ if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
     for alt in desktop-background desktop-login-background; do
         update-alternatives --remove "$alt" /usr/share/ezy-os/branding/wallpaper.png 2>/dev/null || true
     done
-    # remove only the images postinst copied in (the eZy watermark belongs to the package)
-    find /usr/share/plymouth/themes/ezy -name '*.png' ! -name watermark.png -delete 2>/dev/null || true
+    # remove only the images postinst copied in (eZy's own images belong to the package)
+    find /usr/share/plymouth/themes/ezy -name '*.png' ! -name watermark.png ! -name 'throbber-*' ! -name 'animation-*' -delete 2>/dev/null || true
+    rm -rf /usr/share/icons/eZy-Icons
 fi
 exit 0
 EOF

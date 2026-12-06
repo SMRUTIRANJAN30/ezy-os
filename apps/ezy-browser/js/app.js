@@ -8,7 +8,7 @@
 class EzyBrowser {
   constructor() {
     this.theme = localStorage.getItem('ezy-theme') || 'dark';
-    this.accent = localStorage.getItem('ezy-accent') || 'blue';
+    this.accent = localStorage.getItem('ezy-accent') || 'jade';
     this.isPrivate = false;
     this.searchEngine = localStorage.getItem('ezy-search-engine') || 'duckduckgo';
     this.zoomLevel = 100;
@@ -34,7 +34,6 @@ class EzyBrowser {
     // UI state flags
     this.isSidebarOpen = false;
     this.isSplit = false;
-    this.isPanelOpen = false;
     this.isShieldPopupOpen = false;
     this.isConnPopupOpen = false;
     this.isDownloadsPopupOpen = false;
@@ -208,7 +207,7 @@ class EzyBrowser {
     const body = document.getElementById('ezy-body');
     if (!body) return;
     body.classList.remove('accent-blue', 'accent-violet', 'accent-pink', 'accent-orange', 'accent-green', 'accent-teal');
-    if (accentName && accentName !== 'blue') {
+    if (accentName && accentName !== 'jade') {
       body.classList.add(`accent-${accentName}`);
     }
   }
@@ -1212,23 +1211,11 @@ class EzyBrowser {
         <div class="settings-group">
           <div class="settings-group-label">Saved Logins</div>
           <div class="setting-row"><div class="setting-desc">Passwords you save while browsing are kept in the engine's password manager. Use the button above to view or export them.</div></div>
-          ${this.passwords.map(p => `
-            <div class="setting-row">
-              <div>
-                <div class="setting-name">${this._sanitize(p.domain)}</div>
-                <div class="setting-desc">username: <code>${this._sanitize(p.username)}</code> · Last used: ${p.lastUsed}</div>
-              </div>
-              <button class="ezy-btn" onclick="EzyApp.copyPassword('${this._sanitize(p.domain)}')">Copy Password</button>
-            </div>
-          `).join('')}
         </div>
       </div>
     `;
   }
 
-  copyPassword(domain) {
-    this.toast(`Password for ${domain} copied to clipboard (clears in 30s)`, 'success');
-  }
 
   renderBookmarksPage() {
     return `
@@ -1326,69 +1313,6 @@ class EzyBrowser {
 
   clearSiteData(domain) {
     this.toast(`Cache and partitioned cookies for ${domain} cleared`, 'info');
-  }
-
-  processCheckout() {
-    this.toast('Transaction processed safely through isolated payment vault!', 'success');
-  }
-
-  /* ------------------------------------------------------------------
-     AI ASSISTANT
-  ------------------------------------------------------------------ */
-  togglePanel() {
-    this.isPanelOpen = !this.isPanelOpen;
-    const panel = document.getElementById('side-panel');
-    if (panel) panel.classList.toggle('open', this.isPanelOpen);
-  }
-
-  switchTab(e, tabName) {
-    document.querySelectorAll('.sp-tab').forEach(b => b.classList.remove('active'));
-    if (e && e.target) e.target.classList.add('active');
-
-    const body = document.getElementById('sp-body');
-    const tab = this._activeTab();
-    if (!body) return;
-
-    if (tabName === 'chat') {
-      body.innerHTML = `
-        <div class="sp-bubble ai">
-          Ask anything here and eZy will search the web for it privately with DuckDuckGo.
-        </div>
-      `;
-    } else if (tabName === 'summarise') {
-      body.innerHTML = `
-        <div class="sp-bubble ai">
-          Page summaries are not available yet in this version of eZy Browser.
-          Reader mode (the book icon) can still remove clutter from eZy pages.
-        </div>
-      `;
-    } else if (tabName === 'security') {
-      body.innerHTML = `
-        <div class="sp-bubble ai">
-          <strong>🔒 Protections on every site:</strong>
-          <div style="margin-top:8px;font-size:12px;line-height:1.6;">
-            <div>• HTTPS-only connections</div>
-            <div>• Third-party cookies blocked</div>
-            <div>• Location &amp; notification requests blocked</div>
-            <div>• No browser telemetry or sign-in sync</div>
-            <div style="margin-top:6px;"><a href="#" onclick="EzyApp.navigate('ezy://privacy');return false;">See all protections</a></div>
-          </div>
-        </div>
-      `;
-    }
-  }
-
-  sendChat() {
-    const input = document.getElementById('sp-input');
-    const body = document.getElementById('sp-body');
-    if (!input || !input.value.trim()) return;
-    const text = input.value.trim();
-    input.value = '';
-
-    body.innerHTML += `<div class="sp-bubble user">${this._sanitize(text)}</div>`;
-    body.innerHTML += `<div class="sp-bubble ai">Searching the web privately for that…</div>`;
-    body.scrollTop = body.scrollHeight;
-    this._openExternal(this._getSearchUrl(text), text);
   }
 
   /* ------------------------------------------------------------------

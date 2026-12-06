@@ -1,0 +1,41 @@
+#!/bin/sh
+# eZy OS: build the eZy-Icons theme = Papirus-Dark with teal folders.
+# Only symlinks into Papirus are created (Papirus' own files are not changed),
+# so it is rebuilt in seconds after a Papirus update. Run as root.
+set -e
+SRC=/usr/share/icons/Papirus
+DST=/usr/share/icons/eZy-Icons
+COLOR=teal
+[ -f "$SRC/index.theme" ] || exit 0
+rm -rf "$DST.new"
+mkdir -p "$DST.new"
+dirs=""
+for pl in "$SRC"/*/places; do
+    [ -d "$pl" ] || continue
+    size="$(basename "$(dirname "$pl")")"
+    made=0
+    for f in "$pl"/*; do
+        [ -L "$f" ] || continue
+        case "${f##*/}" in *-blue*) continue ;; esac   # keep the explicit blue variants blue
+        t="$(readlink -f "$f")"          # follow link chains (folder-publicshare -> folder-public -> folder-blue-public)
+        t="${t##*/}"
+        case "$t" in *-blue.svg|*-blue-*) ;; *) continue ;; esac
+        nt="${t%%-blue*}-${COLOR}${t#*-blue}"
+        [ -e "$pl/$nt" ] || continue
+        [ "$made" = 1 ] || mkdir -p "$DST.new/$size/places"
+        ln -s "$pl/$nt" "$DST.new/$size/places/${f##*/}"
+        made=1
+    done
+    [ "$made" = 1 ] && dirs="${dirs}${dirs:+,}${size}/places"
+done
+{
+    printf '[Icon Theme]\nName=eZy-Icons\nComment=Papirus-Dark with eZy folder colours\n'
+    printf 'Inherits=Papirus-Dark,breeze-dark,hicolor\nDirectories=%s\n\n' "$dirs"
+    for d in $(printf '%s' "$dirs" | tr ',' ' '); do
+        awk -v s="[$d]" '$0==s {p=1; print; next} /^\[/ {p=0} p' "$SRC/index.theme"
+        echo
+    done
+} > "$DST.new/index.theme"
+rm -rf "$DST"
+mv "$DST.new" "$DST"
+gtk-update-icon-cache -q -f "$DST" 2>/dev/null || true

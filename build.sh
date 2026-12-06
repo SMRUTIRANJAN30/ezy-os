@@ -57,6 +57,9 @@ apt-get install -y -qq \
     mtools \
     dosfstools \
     librsvg2-bin \
+    arc-theme \
+    libglib2.0-bin \
+    python3 \
     fonts-dejavu-core \
     rsync \
     ca-certificates \
@@ -192,8 +195,8 @@ done
 # with UEFI), its default colours left the entries invisible on the black box
 if [ -f boot/grub/theme.cfg ]; then
     sed -i -e 's|^set color_normal=.*|set color_normal=white/black|' \
-           -e 's|^set color_highlight=.*|set color_highlight=black/light-cyan|' boot/grub/theme.cfg
-    printf 'set menu_color_normal=white/black\nset menu_color_highlight=black/light-cyan\n' >> boot/grub/theme.cfg
+           -e 's|^set color_highlight=.*|set color_highlight=black/green|' boot/grub/theme.cfg
+    printf 'set menu_color_normal=white/black\nset menu_color_highlight=black/green\n' >> boot/grub/theme.cfg
 fi
 # Start eZy OS automatically after 5 seconds (live-build's menus wait forever)
 if [ -f boot/grub/grub.cfg ]; then

@@ -30,15 +30,15 @@ images:
 
 style:
    # Calamares 3.3 (Debian 13) key names
-   SidebarBackground:        "#0f172a"
-   SidebarText:              "#f8fafc"
-   SidebarBackgroundCurrent: "#2563eb"
+   SidebarBackground:        "#181816"
+   SidebarText:              "#edebe6"
+   SidebarBackgroundCurrent: "#1f9d6c"
    SidebarTextCurrent:       "#ffffff"
    # older Calamares key names
-   sidebarBackground:    "#0f172a"
-   sidebarText:          "#f8fafc"
-   sidebarTextSelect:    "#38bdf8"
-   sidebarTextHighlight: "#0ea5e9"
+   sidebarBackground:    "#181816"
+   sidebarText:          "#edebe6"
+   sidebarTextSelect:    "#2fbf85"
+   sidebarTextHighlight: "#45d097"
 
 # Image-list slideshow (shown while installing). Every file listed must exist.
 slideshow:
