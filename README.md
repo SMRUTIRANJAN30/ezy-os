@@ -50,7 +50,8 @@ The menu starts eZy OS automatically after 5 seconds.
 
 ## What's inside
 
-* **eZy Center**: welcome, updates (system, apps and eZy OS), security status, backups, printers, Bluetooth.
+* **eZy Center**: welcome, updates (system, apps and eZy OS), security status, backups, printers, Bluetooth,
+  and **Help & support** (first steps, keyboard shortcuts, common problems, support contact).
 * **eZy Browser**: the eZy start page and privacy settings on the Chromium engine.
 * **XFCE desktop** with the eZy dark theme, Papirus icons and Noto fonts.
 * **Calamares installer**: guided install, dual boot with Windows, encryption.
@@ -93,5 +94,9 @@ sudo ./build.sh
 
 eZy OS's own files are under the [MIT License](LICENSE). Debian, the Linux
 kernel and the other included software keep their own open-source licenses.
+
+## Credits
+
+eZy OS is created and developed by **Smrutiranjan Sahoo** (founder and main developer).
 
 <div align="center"><sub>Made by Smrutiranjan Sahoo · eZy OS is not affiliated with Debian.</sub></div>

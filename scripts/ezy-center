@@ -21,7 +21,14 @@ if ! up; then
 fi
 
 FLAGS=(--user-data-dir="${PROFILE_DIR}/engine" --class=EzyCenter --no-first-run
-       --no-default-browser-check --window-size=1100,720 --app="${BASE}#${PAGE}"
+       --no-default-browser-check --app="${BASE}#${PAGE}"
        --password-store=basic)   # eZy Center stores no passwords: never ask for a keyring
+# 1100x720 does not fit above the taskbar on 1366x768 and smaller screens: maximize there
+SCREEN_H="$(xrandr --current 2>/dev/null | sed -n 's/.*current [0-9]* x \([0-9]*\).*/\1/p' | head -n 1)"
+if [ -n "${SCREEN_H}" ] && [ "${SCREEN_H}" -lt 860 ]; then
+    FLAGS+=(--start-maximized)
+else
+    FLAGS+=(--window-size=1100,720)
+fi
 [ "$(id -u)" -eq 0 ] && FLAGS+=(--no-sandbox)
 exec chromium "${FLAGS[@]}"

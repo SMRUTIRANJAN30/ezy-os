@@ -102,7 +102,7 @@ lb config \
     --cache true \
     --apt-recommends true \
     --chroot-squashfs-compression-type zstd \
-    --bootappend-live "boot=live components quiet splash loglevel=3 hostname=ezy username=user slab_nomerge page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off" \
+    --bootappend-live "boot=live components quiet splash loglevel=3 timezone=Asia/Kolkata hostname=ezy username=user slab_nomerge page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none debugfs=off" \
     --mirror-bootstrap "http://deb.debian.org/debian/" \
     --mirror-chroot "http://deb.debian.org/debian/" \
     --mirror-chroot-security "http://deb.debian.org/debian-security/" \
