@@ -22,6 +22,7 @@ iw
 wpasupplicant
 # Compressed swap in RAM: keeps older / low-RAM PCs responsive
 systemd-zram-generator
+systemd-timesyncd
 
 # --- VIRTUAL MACHINE GUEST SUPPORT (VMware, KVM/QEMU) ---
 open-vm-tools

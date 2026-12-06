@@ -130,6 +130,8 @@ EOF
 put 0644 "${ROOT}/config/sysctl.d/99-ezy-security.conf"     /etc/sysctl.d/99-ezy-security.conf
 put 0644 "${ROOT}/config/sysctl.d/98-ezy-performance.conf"  /etc/sysctl.d/98-ezy-performance.conf
 put 0644 "${ROOT}/config/systemd/journald.conf.d/ezy.conf"  /usr/lib/systemd/journald.conf.d/ezy.conf
+put 0644 "${ROOT}/config/systemd/zram-generator.conf"       /etc/systemd/zram-generator.conf
+put 0644 "${ROOT}/config/systemd/timesyncd-not-in-vbox.conf" /usr/lib/systemd/system/systemd-timesyncd.service.d/ezy-not-in-vbox.conf
 put 0644 "${ROOT}/config/grub.d/ezy.cfg"                    /etc/default/grub.d/ezy.cfg
 put 0644 "${ROOT}/config/NetworkManager/90-ezy-privacy.conf" /etc/NetworkManager/conf.d/90-ezy-privacy.conf
 put 0644 "${ROOT}/config/apt/21ezy-auto-upgrades"            /etc/apt/apt.conf.d/21ezy-auto-upgrades
@@ -156,7 +158,7 @@ Maintainer: eZy OS Team <ezy-os@users.noreply.github.com>
 Installed-Size: ${INSTALLED_SIZE}
 Section: misc
 Priority: optional
-Depends: nodejs, chromium, curl, ufw, apparmor, unattended-upgrades, plymouth, plymouth-themes, pkexec, libnotify-bin, xdg-user-dirs, libglib2.0-bin, x11-xserver-utils, procps
+Depends: nodejs, chromium, curl, ufw, apparmor, systemd-timesyncd | time-daemon, unattended-upgrades, plymouth, plymouth-themes, pkexec, libnotify-bin, xdg-user-dirs, libglib2.0-bin, x11-xserver-utils, procps
 Recommends: arc-theme, fonts-noto-mono, xfce4-whiskermenu-plugin, xfce4-pulseaudio-plugin, fonts-noto-color-emoji, fonts-noto-core, papirus-icon-theme, gufw, timeshift, gnome-software
 Homepage: https://github.com/SMRUTIRANJAN30/ezy-os
 Description: eZy OS desktop: branding, eZy Browser, eZy Center and security defaults

@@ -1,5 +1,22 @@
 # eZy OS — What's new
 
+## 2.2.1 "Apex" (2026-12)
+
+### Fixed
+- **The clock now sets itself from the internet.** eZy OS had no time-sync
+  service, so the clock could drift and HTTPS sites and updates could fail.
+- **Dual boot with Windows shows the right time in both.** When the installer
+  finds Windows, eZy OS keeps the PC's clock in local time, as Windows does.
+
+### Faster and safer
+- **Faster downloads:** TCP timestamps are back on (modern kernels randomise
+  them, so they no longer reveal how long the PC has been running).
+- **Code editors and sync tools keep working with big folders:** the
+  file-watching limit is raised from about 30,000 to 524,288.
+- **Compressed memory (zram) is always on** and uses zstd, which fits more
+  into RAM on PCs with little memory.
+- **The EFI boot partition is readable by the administrator only.**
+
 ## 2.2.0 "Apex" (2026-12)
 
 ### A new look
