@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- eZy OS mark: flat two-tone shield with the letter Z -->
+  <path d="M64 8 L112 25 V60 C112 92 92 113 64 122 C36 113 16 92 16 60 V25 Z" fill="#1f9d6c"/>
+  <path d="M64 8 L112 25 V60 C112 92 92 113 64 122 Z" fill="#17865a"/>
+  <path d="M44 40 H84 V50 L59 80 H84 V90 H44 V80 L69 50 H44 Z" fill="#ffffff"/>
+</svg>

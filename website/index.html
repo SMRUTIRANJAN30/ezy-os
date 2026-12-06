@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eZy OS — Easy · Private · Secure desktop operating system</title>
+<meta name="description" content="eZy OS is a free, easy, private and secure desktop operating system built on Debian 13, with its own eZy Browser, eZy Center and automatic updates.">
+<meta name="theme-color" content="#121311">
+<meta property="og:title" content="eZy OS — Easy · Private · Secure">
+<meta property="og:description" content="A free desktop operating system for everyone, built on Debian 13.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="30" height="30"><span>eZy OS</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#install">Install</a>
+      <a href="#whats-new">What's new</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="gh" href="https://github.com/SMRUTIRANJAN30/ezy-os" aria-label="eZy OS on GitHub">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a class="btn btn-sm" href="#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="pill"><span class="dot"></span> <span data-rel="label">Latest release</span></span>
+      <h1>Your desktop.<br><span class="accent">Easy, private, secure.</span></h1>
+      <p class="lead">eZy OS is a free operating system for everyone, built on <strong>Debian&nbsp;13</strong>.
+        Its own private browser, one place for every setting, and security updates that install themselves.</p>
+      <div class="hero-actions">
+        <a class="btn btn-lg" id="hero-dl" href="https://github.com/SMRUTIRANJAN30/ezy-os/releases/latest">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download eZy OS
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#install">How to install</a>
+      </div>
+      <p class="meta" id="hero-meta">Free and open source · 64-bit PCs · UEFI &amp; BIOS</p>
+    </div>
+
+    <!-- Desktop mockup -->
+    <div class="mock" role="img" aria-label="The eZy OS desktop with eZy Center open">
+      <div class="mock-screen">
+        <div class="win">
+          <div class="win-bar"><span class="win-title"><img src="assets/logo.svg" alt="" width="14" height="14"> eZy Center</span><span class="win-btns"><i></i><i></i><i></i></span></div>
+          <div class="win-body">
+            <aside class="side">
+              <span class="on">Welcome</span><span>Updates</span><span>Security</span><span>Backups</span><span>Help</span>
+            </aside>
+            <div class="pane">
+              <div class="hello">Welcome to eZy OS</div>
+              <div class="cards">
+                <div class="c"><b class="ok"></b><span>System up to date</span></div>
+                <div class="c"><b class="ok"></b><span>Firewall on</span></div>
+                <div class="c"><b class="ok"></b><span>Auto security updates</span></div>
+                <div class="c"><b class="warn"></b><span>Create a backup</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="taskbar">
+          <img src="assets/logo.svg" alt="" width="18" height="18">
+          <span class="tb-app on"></span><span class="tb-app"></span><span class="tb-app"></span>
+          <span class="tb-gap"></span>
+          <span class="tb-clock">10:24</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="strip">
+  <div class="wrap strip-in">
+    <div><strong>Debian 13</strong><span>rock-solid base</span></div>
+    <div><strong>Daily</strong><span>security updates</span></div>
+    <div><strong>0</strong><span>telemetry</span></div>
+    <div><strong>100%</strong><span>free &amp; open source</span></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Why eZy OS</span>
+      <h2>Everything you need. Nothing in your way.</h2>
+      <p>A clean, calm desktop that feels familiar from the first minute and stays out of your way after that.</p>
+    </div>
+    <div class="grid">
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+        <h3>Easy from minute one</h3>
+        <p>One taskbar at the bottom, a start menu on the <kbd>Windows</kbd> key, and eZy Center to welcome you and keep everything in one place.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></div>
+        <h3>eZy Browser, private by default</h3>
+        <p>HTTPS-only, third-party cookies blocked, WebRTC leak protection, DuckDuckGo search, no sign-in sync and no telemetry.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <h3>Secure without effort</h3>
+        <p>Firewall on, AppArmor app confinement, kernel and network hardening, and optional full-disk encryption.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.7M20 4v4h-4"/></svg></div>
+        <h3>Always up to date</h3>
+        <p>Security fixes install automatically every day. New eZy OS versions arrive in eZy Center with a single click.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <h3>Runs almost anywhere</h3>
+        <p>Modern UEFI PCs with Secure Boot, older BIOS PCs, a USB stick or a virtual machine, where the screen fits and copy/paste works.</p>
+      </article>
+      <article class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13v7M13 16.5h7"/></svg></div>
+        <h3>Apps and drivers included</h3>
+        <p>App store with Debian and Flathub, media codecs, Wi-Fi firmware, printers, Bluetooth, and Timeshift snapshots to undo mistakes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="section alt" id="security">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Privacy &amp; security</span>
+      <h2>Protected on day one. No setup required.</h2>
+      <p>eZy OS ships with sensible protection already switched on, so you don't need to be an expert to stay safe.</p>
+      <a class="text-link" href="https://github.com/SMRUTIRANJAN30/ezy-os/blob/main/docs/SECURITY_ARCHITECTURE.md">Read the security architecture →</a>
+    </div>
+    <ul class="checks">
+      <li><b>Firewall</b> blocks unwanted incoming connections by default.</li>
+      <li><b>AppArmor</b> confines apps so one bad program can't reach everything.</li>
+      <li><b>Kernel &amp; network hardening</b> closes common attack paths.</li>
+      <li><b>Random Wi-Fi address</b> for every network you join.</li>
+      <li><b>Full-disk encryption</b> available in the installer.</li>
+      <li><b>Automatic daily security updates</b> — nothing to remember.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section class="section" id="install">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Get started</span>
+      <h2>Up and running in three steps</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="n">1</span>
+        <h3>Download</h3>
+        <p>Get <code>ezy-os-&lt;version&gt;-amd64.iso</code> and check it with the <code>.sha256</code> file next to it.</p>
+      </li>
+      <li>
+        <span class="n">2</span>
+        <h3>Try it</h3>
+        <p>Write it to a USB stick with <a href="https://etcher.balena.io/">balenaEtcher</a> or <a href="https://rufus.ie/">Rufus</a> and start your PC from it, or open it in a virtual machine.</p>
+      </li>
+      <li>
+        <span class="n">3</span>
+        <h3>Install</h3>
+        <p>Click <b>Install eZy OS</b> on the desktop. Guided steps, dual boot with Windows and encryption are supported.</p>
+      </li>
+    </ol>
+
+    <div class="two">
+      <div class="panel">
+        <h3>Try it in VirtualBox</h3>
+        <p>New VM → type <i>Linux / Debian (64-bit)</i>, <b>4&nbsp;GB</b> RAM, <b>2</b> CPUs, <b>25&nbsp;GB</b> disk, tick <b>Enable EFI</b>, attach the ISO and press Start. The menu starts eZy OS automatically after 5 seconds.</p>
+        <p class="tip"><b>Windows tip:</b> if VirtualBox is slow, Hyper-V is in the way (Memory Integrity, WSL2, Virtual Machine Platform). <a href="https://github.com/SMRUTIRANJAN30/ezy-os/blob/main/docs/INSTALLATION_GUIDE.md">See the install guide</a>.</p>
+      </div>
+      <div class="panel">
+        <h3>System requirements</h3>
+        <table class="req">
+          <tr><th></th><th>Minimum</th><th>Recommended</th></tr>
+          <tr><td>Processor</td><td>64-bit (x86-64)</td><td>2+ cores</td></tr>
+          <tr><td>Memory</td><td>2 GB</td><td>4 GB</td></tr>
+          <tr><td>Storage</td><td>20 GB</td><td>25 GB+</td></tr>
+          <tr><td>Firmware</td><td>BIOS</td><td>UEFI + Secure Boot</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="section" id="download">
+  <div class="wrap">
+    <div class="dl">
+      <div class="dl-copy">
+        <img src="assets/logo.svg" alt="" width="64" height="64">
+        <div>
+          <h2>Download <span id="dl-version">eZy OS</span></h2>
+          <p id="dl-sub">64-bit ISO image for PCs and virtual machines.</p>
+        </div>
+      </div>
+      <div class="dl-actions">
+        <a class="btn btn-lg" id="dl-iso" href="https://github.com/SMRUTIRANJAN30/ezy-os/releases/latest">Download ISO</a>
+        <a class="btn btn-ghost" id="dl-sha" href="https://github.com/SMRUTIRANJAN30/ezy-os/releases/latest">SHA-256 checksum</a>
+      </div>
+      <dl class="dl-facts">
+        <div><dt>Version</dt><dd id="f-ver">Latest</dd></div>
+        <div><dt>Released</dt><dd id="f-date">—</dd></div>
+        <div><dt>Size</dt><dd id="f-size">≈ 1.8 GB</dd></div>
+        <div><dt>Architecture</dt><dd>amd64</dd></div>
+      </dl>
+      <p class="small">All versions and the <code>ezy-desktop</code> package are on the <a href="https://github.com/SMRUTIRANJAN30/ezy-os/releases">releases page</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S NEW -->
+<section class="section alt" id="whats-new">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow" id="wn-tag">What's new</span>
+      <h2>eZy OS 2.2 “Apex”</h2>
+      <p>A fresh graphite-and-jade look across the whole system, plus faster start-up and a lighter footprint.</p>
+    </div>
+    <div class="news">
+      <div class="nitem"><h3>A new look</h3><p>Calm graphite surfaces with one jade accent everywhere: desktop, windows, login, boot menu, installer, eZy Center and eZy Browser. New wallpaper, logo and boot animation.</p></div>
+      <div class="nitem"><h3>eZy Center redesigned</h3><p>Clear line icons, a welcome header, smooth animations and live status lights on the Security page.</p></div>
+      <div class="nitem"><h3>Help &amp; support built in</h3><p>First steps, keyboard shortcuts, answers to common problems and a “Copy system details” button for support requests.</p></div>
+      <div class="nitem"><h3>Faster and lighter</h3><p>Quicker start, eZy Center opens faster, better compressed memory on low-RAM PCs, system logs capped at 200 MB.</p></div>
+    </div>
+    <p class="center"><a class="text-link" href="https://github.com/SMRUTIRANJAN30/ezy-os/blob/main/CHANGELOG.md">Full changelog →</a></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap narrow">
+    <div class="head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered</h2>
+    </div>
+    <details><summary>Is eZy OS really free?</summary><p>Yes. eZy OS is free to download, use and share, and its source code is public on GitHub.</p></details>
+    <details><summary>Can I keep Windows?</summary><p>Yes. The installer can set up dual boot, so you choose Windows or eZy OS each time the PC starts. Back up your files first.</p></details>
+    <details><summary>Can I try it without installing?</summary><p>Yes. Start from the USB stick or a virtual machine and use the live desktop. Nothing changes on your PC until you click <b>Install eZy OS</b>.</p></details>
+    <details><summary>How do updates work?</summary><p>Security updates install automatically every day. eZy Center checks for app and eZy OS updates by itself and installs them with one click.</p></details>
+    <details><summary>Where do I get help?</summary><p>Open <b>eZy Help &amp; Support</b> from the menu, or <a href="https://github.com/SMRUTIRANJAN30/ezy-os/issues">report a problem on GitHub</a>.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="28" height="28"><span>eZy OS</span></a>
+      <p>Easy · Private · Secure.<br>Created and developed by <b>Smrutiranjan Sahoo</b>.</p>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Product</h4><a href="#features">Features</a><a href="#security">Security</a><a href="#download">Download</a><a href="https://github.com/SMRUTIRANJAN30/ezy-os/blob/main/CHANGELOG.md">Changelog</a></div>
+      <div><h4>Guides</h4><a href="https://github.com/SMRUTIRANJAN30/ezy-os/blob/main/docs/INSTALLATION_GUIDE.md">Install guide</a><a href="https://github.com/SMRUTIRANJAN30/ezy-os/blob/main/docs/SECURITY_ARCHITECTURE.md">Security</a><a href="https://github.com/SMRUTIRANJAN30/ezy-os/blob/main/docs/DEVELOPER_GUIDE.md">Developers</a></div>
+      <div><h4>Project</h4><a href="https://github.com/SMRUTIRANJAN30/ezy-os">Source code</a><a href="https://github.com/SMRUTIRANJAN30/ezy-os/releases">Releases</a><a href="https://github.com/SMRUTIRANJAN30/ezy-os/issues">Report a problem</a></div>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>© <span id="yr">2026</span> eZy OS. Based on Debian. Debian is a registered trademark of Software in the Public Interest, Inc.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
