@@ -33,13 +33,14 @@
       });
       document.querySelector('[data-rel="label"]').textContent = 'eZy OS ' + v + ' is available';
       $('dl-version').textContent = 'eZy OS ' + v;
+      $('hero-dl-txt').textContent = 'Download eZy OS ' + v + ' (latest)';
       $('f-ver').textContent = v;
       if (rel.published_at) {
         $('f-date').textContent = new Date(rel.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
       }
       if (iso) {
         $('dl-iso').href = $('hero-dl').href = iso.browser_download_url;
-        $('dl-iso').textContent = 'Download ISO (' + gb(iso.size) + ')';
+        $('dl-iso').textContent = 'Download latest ISO (' + gb(iso.size) + ')';
         $('f-size').textContent = gb(iso.size);
         $('hero-meta').textContent = 'Version ' + v + ' · ' + gb(iso.size) + ' ISO · Free and open source';
       }
