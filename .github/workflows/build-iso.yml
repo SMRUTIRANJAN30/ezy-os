@@ -22,6 +22,15 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
           df -h
 
+      # Public support address shown in eZy Center (Help & support, About).
+      # Set it once with:  gh variable set EZY_SUPPORT_EMAIL --body "<address>"
+      - name: Support contact
+        if: vars.EZY_SUPPORT_EMAIL != ''
+        env:
+          EZY_SUPPORT_EMAIL: ${{ vars.EZY_SUPPORT_EMAIL }}
+        run: |
+          printf '# eZy OS support contact (set by the build from the EZY_SUPPORT_EMAIL variable)\nSUPPORT_EMAIL="%s"\n' "$EZY_SUPPORT_EMAIL" > config/ezy/support.conf
+
       # Ubuntu's live-build is the 2012 version 3.0~a57 and makes a broken,
       # BIOS-only ISO. Build inside Debian 13 with Debian's own live-build.
       - name: Compile eZy OS Live ISO (inside Debian 13 container)
